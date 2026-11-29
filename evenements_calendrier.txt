@@ -5,9 +5,10 @@
 # Les mots-clés servent à repérer les tokens, tes positions et l'actu du jour J (évite les mots trop courants).
 # Ajouter depuis Telegram : /evenement 2026-11-19 GTA 6 gta6,gta (ajouté comme majeur) · retirer : /oublie Nom
 # N'ajoute que des dates confirmées. À surveiller (Musk : Tesla, SpaceX/Starship, xAI ; grosses sorties de jeux
-# et de films ; grandes finales) : Starship vol 16 (NET 10 déc. depuis LC-39A, pas de date officielle SpaceX),
-# présentation Optimus V3, Grok 4.8 et Grok 5 (Musk : « dans 2 ou 3 mois »), annonce possible d'une fusion
-# SpaceX-Tesla (décembre selon la presse), résultats T4 Tesla (fin janvier, date pas encore publiée), Fable 4 (23/02/2027).
+# et de films ; grandes finales) : Starship vol 16 (décembre depuis LC-39A, en attente de la FAA, pas de date
+# officielle SpaceX), présentation Optimus V3, Grok 4.8 (pré-entraînement fini) et Grok 5 (Musk : « dans 2 ou 3 mois »),
+# annonce possible d'une fusion SpaceX-Tesla (décembre ou début 2027 selon Bloomberg), résultats T4 Tesla (fin janvier,
+# date pas encore publiée).
 2026-10-31 | Halloween | halloween, halloweek, spooky, pumpkin | recurrent
 2026-11-03 | Élections de mi-mandat aux États-Unis | midterms, election, vote | recurrent
 2026-11-15 | Solana Breakpoint (Londres) | breakpoint | recurrent
@@ -22,5 +23,6 @@
 2027-02-14 | Saint-Valentin | valentine, love | recurrent
 2027-02-14 | Super Bowl LXI (mi-temps de Jay-Z) | superbowl, jayz, halftime | recurrent
 2027-02-16 | Sortie de God of War Laufey (PS5) | godofwar, kratos, laufey | majeur
+2027-02-23 | Sortie de Fable (Xbox, PS5, PC) | fable, albion, playground | majeur
 2027-06-30 | Shrek 5 | shrek | majeur
 2027-12-17 | Avengers: Secret Wars | secretwars, avengers | majeur
