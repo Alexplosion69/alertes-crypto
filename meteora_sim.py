@@ -25,7 +25,7 @@ import time
 
 import outils as v
 
-EN_DIRECT = True              # messages Telegram « 🧪 Meteora fictif » (aucun argent engagé)
+EN_DIRECT = False             # 01/12 mode calme : plus de messages « 🧪 Meteora fictif » (la simulation continue)
 SOURCES = {"liste d'attente": "token en surveillance qui replie", "pool Meteora": "grosse pool Meteora qui replie"}
 API = "https://dlmm.datapi.meteora.ag"
 SOL = "So11111111111111111111111111111111111111112"

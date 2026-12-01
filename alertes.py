@@ -110,6 +110,8 @@ REVUE_TS = 1795388340              # 22/11/2026 23 h 59 (Paris)
 REVUE2_TS = 1796943540             # 10/12/2026 23 h 59 (Paris) : 2e point pour la liste d'attente (option 24)
 SMART_STRICT_DEPUIS = 1793552400   # 01/11 17 h UTC : nouvelle définition des smart wallets
 BILAN_HEURE_UTC = 7           # bilan quotidien vers 9 h (heure d'été) / 8 h (heure d'hiver)
+BILAN_HEBDO_JOUR = 0          # 01/12 mode calme (attente.MODE_CALME) : bilan court le lundi seulement ;
+                              # les autres jours, les mesures sont mises à jour sans rien envoyer
 # noms trop génériques (clonés en permanence, ce n'est pas un narratif)
 NOMS_GENERIQUES = {"sol", "solana", "pepe", "doge", "trump", "cat", "dog", "inu", "elon",
                    "moon", "baby", "bonk", "wif", "usdc", "usdt", "eth", "weth", "bnb", "wbnb",
@@ -1257,6 +1259,32 @@ def bilan_quotidien(st, sv, pf, forcer=False):
 
     att = [a for a in alertes if a.get("type") == "attente"]
     tem = [a for a in alertes if a.get("type") == "temoin"]
+    if attente.MODE_CALME and not forcer:
+        if time.gmtime(now).tm_wday != BILAN_HEBDO_JOUR:
+            st["dernier_bilan"] = jour             # mesures du jour faites, rien d'envoyé (mode calme)
+            return
+        lignes = ["📊 <b>Bilan de la semaine</b> (mode calme) · tout est fictif, rien n'est acheté pour toi",
+                  "", "<b>① Tendance des grosses cryptos</b>"]
+        lignes += tendance_sim.bilan(st) or ["pas encore de données"]
+        lignes += ["", "<b>② Fin de mois sur la Bourse (SPY, QQQ)</b>"]
+        lignes += fin_de_mois_sim.bilan(st) or ["pas encore de données"]
+        lignes += ["", "<b>③ Grands événements</b> (fiche 14 jours avant, tout vendu la veille)"]
+        try:
+            lignes += evenements.resume_hebdo()
+        except Exception as e:
+            lignes.append(f"indisponible ({type(e).__name__})")
+        lignes += ["", "<b>④ Dernier test memecoins</b>"]
+        lignes += bilan_test_momentum(st, strat)
+        pf_pos = positions.charger()
+        j = positions.journal_txt(pf_pos, jours=7)
+        lignes += ["", "<b>⑤ Tes trades</b>", (j or "📒 Aucun trade fermé cette semaine")
+                   + f" · {len(pf_pos['positions'])} position(s) ouverte(s)"]
+        lignes.append("\n<i>Le bilan complet (Repli, wallets, filtres…) : envoie /bilan.</i>")
+        if envoyer_long("\n".join(lignes)):
+            st["dernier_bilan"] = jour
+        else:
+            print("[warn] bilan de la semaine non envoyé, nouvel essai au prochain cycle")
+        return
     lignes = ["📊 <b>Bilan du jour</b> · 5 € fictifs par signal, frais Fomo compris, 7 derniers jours",
               "<i>La question : la stratégie Repli fait-elle mieux que des tokens tirés au hasard ? "
               "Rien n'est acheté pour de vrai tant qu'elle ne l'a pas prouvé.</i>",
@@ -1381,8 +1409,9 @@ def bilan_quotidien(st, sv, pf, forcer=False):
                           + html.escape(baleines.etat_rpc()))
     lignes.append("<i>« plus haut » = mesuré toutes les 30 min, le vrai sommet a pu être un peu plus haut.</i>")
     if envoyer_long("\n".join(lignes)):
-        st["dernier_bilan"] = jour             # marqué envoyé seulement si Telegram l'a accepté
-    else:
+        if not forcer:                         # un /bilan ne remplace pas le bilan prévu (lundi en mode calme)
+            st["dernier_bilan"] = jour         # marqué envoyé seulement si Telegram l'a accepté
+    elif not forcer:
         print("[warn] bilan non envoyé, nouvel essai au prochain cycle")
 
 
@@ -1422,7 +1451,7 @@ def main(mode):
             traceback.print_exc()
             print(f"[warn] cycle en erreur : {e!r}")
         try:                                 # actu : calendrier, sujets chauds sur Google, suivi 6 h après
-            evenements.tick(telegram, pos.get("positions"))
+            evenements.tick(telegram, pos.get("positions"), securite=securite, concentration=attente.solana_tracker)
         except Exception as e:
             print(f"[warn] actu : {e!r}")
         save_state(st)
@@ -1437,6 +1466,13 @@ def main(mode):
             except Exception as e:
                 print(f"[warn] positions : {type(e).__name__}")
             positions.sauver(pos)
+            if positions.DEMANDES:           # /bilan : le bilan complet à la demande
+                positions.DEMANDES.clear()
+                try:
+                    bilan_quotidien(st, sv, pf, forcer=True)
+                    save_state(st)
+                except Exception as e:
+                    print(f"[warn] bilan demandé en erreur : {e!r}")
             if time.time() - st.get("_fo_rapide", 0) >= 60:   # garde-fou en répétition : prix vérifiés chaque minute
                 st["_fo_rapide"] = time.time()
                 try:

@@ -55,13 +55,16 @@ AIDE = ("🤖 <b>Suivi de tes positions</b>\n"
         "(aussi : <code>quart</code>, <code>moitie</code>, <code>tout</code>)\n"
         "Les % portent toujours sur ce qui reste : 25 % puis « tout » = 100 % vendu, jamais 125 %.\n"
         "Ajoute la mcap de vente si tu veux : <code>/vente SEALS 50% 1.8M</code>\n"
-        "<code>/positions</code> : le point tout de suite\n"
+        "<code>/positions</code> : le point tout de suite · <code>/bilan</code> : le bilan complet\n"
         "<code>/baleine NOM ADRESSE</code> : suivre les achats d'une baleine Fomo "
         "(<code>/baleines</code> pour la liste, <code>/retire NOM</code>)\n"
         "<code>/actu</code> : les sujets chauds des dernières 24 h · <code>/evenements</code> : le calendrier\n"
         "<code>/evenement 2026-11-19 GTA 6 gta6,gta</code> : ajouter un événement (<code>/oublie Nom</code> pour le retirer)\n\n"
         "Je te préviens à x2, x3, x5, x10…, à −30 % et −50 %, si ça perd 30 % depuis le plus haut, "
         "et si la liquidité fond.")
+
+
+DEMANDES = []                       # demandes pour la boucle principale (/bilan), traitées par alertes.py
 
 
 # ---------------------------------------------------------------- Telegram
@@ -227,6 +230,9 @@ def commandes(p):
                 evenements.cmd_oublie(mots[1:], envoyer)
             elif cmd in ("positions", "pos", "point"):
                 envoyer(resume(p, maintenant=True))
+            elif cmd == "bilan":             # 01/12 mode calme : le bilan complet à la demande
+                DEMANDES.append("bilan")
+                envoyer("📊 Je prépare le bilan complet, il arrive dans quelques minutes.")
             elif cmd in ("aide", "help", "start") or texte.startswith("/"):
                 envoyer(AIDE)
             elif re.search(r"0x[a-fA-F0-9]{40}|[1-9A-HJ-NP-Za-km-z]{32,44}", texte):

@@ -32,6 +32,9 @@ import requests
 import outils as v
 
 EN_DIRECT = False             # observation 2-3 semaines : True quand le bilan bat le témoin sur 50 signaux
+# 01/12 (choix d'Alex : trop d'alertes) : mode calme. Plus d'analyses Claude sur Telegram ni de filtre
+# Claude (ils ne triaient pas les gagnants). Les signaux Repli restent enregistrés en silence pour la mesure.
+MODE_CALME = True
 # --- 1. repérage
 AGE_MIN_H = 24
 MCAP_MIN, MCAP_MAX = 300_000, 5_000_000
@@ -216,6 +219,8 @@ Dis « non » au moindre doute sérieux, « oui » si rien ne cloche."""
 
 def videur_claude(t, f, sec_txt, st_txt):
     """Claude Haiku dit oui ou non (≈ 0,001 $ l'appel). Renvoie (ok, raison) ; ok=None sans clé."""
+    if MODE_CALME:
+        return None, "filtre Claude coupé (mode calme)"
     cle = os.getenv("ANTHROPIC_API_KEY", "").strip()
     if not cle:
         return None, "videur Claude non configuré (secret ANTHROPIC_API_KEY absent)"
@@ -336,6 +341,8 @@ def etiqueter_a_l_aveugle(t, e, now, sec_txt):
 def analyste_sur_temoin(st, t, e, now, sec_txt):
     """Option 22 : envoie le témoin qu'on vient de tirer à l'analyste Claude, présenté comme une zone
     (à l'aveugle), 2 fois par jour au plus. Sert à savoir si ses GO font mieux que ses NON."""
+    if MODE_CALME:
+        return
     jour, heure = time.strftime("%Y-%m-%d", time.gmtime(now)), time.gmtime(now).tm_hour
     deja = (st.get("analyste_temoins") or {}).get(jour, 0)
     if deja >= len(ANALYSTE_TEMOINS_HEURES) or heure < ANALYSTE_TEMOINS_HEURES[deja]:
@@ -413,6 +420,8 @@ def smart_pendant_repli(t, e, smart_set, depuis):
 def analyste_claude(t, f, zid, lignes):
     """Option 4 : déclenche la tâche planifiée Claude « analyste » (si configurée) pour une analyse
     complète du token, qui répond sur Telegram. Compris dans l'abonnement Claude d'Alex."""
+    if MODE_CALME:
+        return
     url, jeton = os.getenv("ROUTINE_FIRE_URL", "").strip(), os.getenv("ROUTINE_TOKEN", "").strip()
     if not url or not jeton:
         return

@@ -19,6 +19,12 @@ Deux choses :
 Leçon des alertes : les premiers tokens nés sur une actu meurent presque tous (bots, clones). La notif
 sert à savoir qu'un sujet chauffe ; un token ne vaut le coup que s'il tient plusieurs heures.
 
+4. Règle des grands événements (01/12, mode calme choisi par Alex) : pour un événement « majeur »,
+   une fiche à J−14 avec les 3 tokens les plus sûrs du sujet, un point à J−7, « vends au plus tard
+   demain » à J−2. Les tokens de la fiche sont suivis en fictif (5 € chacun, moitié vendue à x2, tout
+   vendu à J−1) : le résultat arrive avec le bilan J+7 et dans le bilan de la semaine.
+   Le radar actu est réduit à Musk et au jour J des événements majeurs (2 notifs par jour au plus).
+
 Commandes : /actu (sujets des dernières 24 h), /evenements (à venir),
 /evenement AAAA-MM-JJ Nom [mots-clés…] (ajouter), /oublie Nom (retirer).
 """
@@ -50,10 +56,10 @@ RADAR_TRAFIC_MIN = 20_000         # 31/10 (2) : seulement les grosses actus (10 
 RADAR_TOKEN_LIQ = 10_000          # il faut AUSSI au moins un token vivant dessus (≥ 10 k$ de liquidité)
 RADAR_SANS_TOKEN = 200_000        # exception : événement énorme, même sans token
 RADAR_SANS_TOKEN_SPORT = 500_000  # pour le sport, il faut que ce soit gigantesque (finale de Coupe du monde)
-RADAR_MAX_JOUR = 3                # pas plus de 3 notifs actu « classiques » par jour
+RADAR_MAX_JOUR = 0                # 01/12 mode calme : plus de notifs actu « classiques » (avant : 3 par jour)
 RADAR_MAX_PASSAGE = 2             # et 2 par passage, toutes catégories (pas de rafale au démarrage)
 PRIO_TRAFIC_MIN = 2_000           # Musk et événements du jour : dès 2 000 recherches, même sans token
-PRIO_MAX_JOUR = 5                 # compteur à part pour cette catégorie
+PRIO_MAX_JOUR = 2                 # compteur à part pour cette catégorie (01/12 mode calme : 2, avant 5)
 PRIO_EVT_JOURS = (0, 1)           # mots-clés d'un événement prioritaires le jour J et le lendemain (48 h)
 MUSK = re.compile(r"\b(elon|musk|tesla|spacex|starship|starlink|xai|grok|optimus|neuralink|cybertruck|"
                   r"cybercab|robotaxi|roadster|boring company|dogecoin)\b", re.I)
@@ -68,14 +74,13 @@ TOKEN_AGE_MIN_H = 3               # un token « qui tient » : au moins 3 h…
 TOKEN_LIQ_MIN = 20_000            # …20 k$ de liquidité…
 TOKEN_MCAP_MIN = 100_000          # …et 100 k$ de mcap
 CHAINES = ("solana", "bsc", "base")
-RAPPELS_J = (14, 7, 1, 0)        # 31/10 : rappel 14 jours avant, pour avoir le temps de se placer
 EVT_TOKEN_LIQ = 10_000           # tokens « solides » d'un événement : 10 k$ de liquidité…
 EVT_TOKEN_VOL = 5_000            # …et encore 5 k$ de volume sur 24 h (sinon personne ne le trade)
 MOTS_VIDES = {"the", "and", "for", "with", "from", "this", "that", "what", "when", "where", "how",
               "who", "why", "news", "today", "live", "game", "vs", "les", "des", "une", "pour", "dans"}
 
 _etat = {"vus": {}, "sujets": [], "rappels": {}, "ajouts": [], "retires": [], "dernier_radar": 0,
-         "envois": [], "envois_prio": [], "mesures": {}}
+         "envois": [], "envois_prio": [], "mesures": {}, "regle": {}}
 
 
 # ---------------------------------------------------------------- état
@@ -99,6 +104,8 @@ def sauver():
     _etat["rappels"] = {k: d for k, d in _etat["rappels"].items() if d >= aujourd_hui[:7]}
     _etat["mesures"] = {k: m for k, m in (_etat.get("mesures") or {}).items()
                         if m.get("date", "9999") >= (date.today() - timedelta(days=60)).isoformat()}
+    _etat["regle"] = {k: r for k, r in (_etat.get("regle") or {}).items()
+                      if r.get("date", "9999") >= (date.today() - timedelta(days=120)).isoformat()}
     FICHIER.parent.mkdir(exist_ok=True)
     v.ecrire_json(FICHIER, _etat, separators=(",", ":"))
 
@@ -171,6 +178,7 @@ def tokens_du_sujet(sujet, fenetre_h=48):
         cle = f"{p['chainId']}:{b.get('address')}"
         if cle not in best or liq > best[cle]["liq"]:
             best[cle] = {"symbol": b.get("symbol"), "chain": p["chainId"], "address": b.get("address"),
+                         "key": v.key_of(p["chainId"], b.get("address") or ""),
                          "age_h": age_h, "liq": liq, "mcap": p.get("marketCap") or p.get("fdv") or 0,
                          "chg_6h": (p.get("priceChange") or {}).get("h6") or 0, "url": p.get("url"),
                          "vol_24h": (p.get("volume") or {}).get("h24") or 0}
@@ -360,8 +368,7 @@ def suivis(envoyer):
             lignes += [f"   · {_ligne_token(t)} · {t['chg_6h']:+.0f} % sur 6 h" for t in tiennent[:3]]
             lignes.append("<i>Envoie l'adresse à Claude pour l'analyse avant d'acheter.</i>")
         else:
-            lignes = [f"🧭 <b>{html.escape(s['sujet'])}</b>, {SUIVI_H} h après : aucun des "
-                      f"{len(toks)} token(s) n'a tenu (liquidité ou mcap trop faible)."]
+            continue                      # 01/12 mode calme : rien n'a tenu, pas la peine de te déranger
         envoyer("\n".join(lignes))
 
 
@@ -412,42 +419,262 @@ def _ligne_evt(t):
             f"{_usd(t['mcap'])} · liq {_usd(t['liq'])} · vol 24 h {_usd(t['vol_24h'])} · {age}")
 
 
-def calendrier(envoyer, positions=None):
+# ---------------------------------------------------------------- règle des grands événements (01/12)
+REGLE_FICHE_J = 14            # fiche 14 jours avant : les tokens les plus sûrs du sujet
+REGLE_FICHE_DERNIER_J = 7     # événement ajouté tard : fiche jusqu'à J−7 ; après, trop tard pour jouer
+REGLE_POINT_J = 7             # point sur les tokens de la fiche
+REGLE_VENTE_J = 2             # « vends au plus tard demain » (GTA 6 : sommet à J−2)
+REGLE_SORTIE_J = 1            # vente fictive la veille
+REGLE_NB = 3                  # tokens par fiche, au plus
+REGLE_MCAP_MIN, REGLE_LIQ_MIN, REGLE_AGE_MIN_H = 300_000, 30_000, 72
+REGLE_ESSAIS = 8              # candidats vérifiés au plus (sécurité, gros porteurs, Fomo)
+REGLE_MISE = 5.0              # € fictifs par token
+REGLE_FRAIS_PCT, REGLE_FRAIS_MIN = 0.005, 0.10     # frais Fomo par ordre, minimum 0,10 €
+REGLE_SUIVI_MIN = 60          # tokens de la fiche relevés toutes les heures
+
+
+def choisir_tokens(e, securite=None, concentration=None):
+    """Les REGLE_NB plus gros tokens du sujet qui passent tout : taille, âge, achetables sur Fomo,
+    sécurité (RugCheck/GoPlus et dev), gros porteurs. Renvoie (choisis, refus, nb_candidats),
+    ou None si Jupiter ne répond pas (on réessaie au passage suivant)."""
+    solides, _ = tokens_evenement(e)
+    cands = [t for t in solides if t["mcap"] >= REGLE_MCAP_MIN and t["liq"] >= REGLE_LIQ_MIN
+             and t["age_h"] >= REGLE_AGE_MIN_H][:REGLE_ESSAIS]
+    sol = [t["address"] for t in cands if t["chain"] == "solana"]
+    jup = v.jupiter_infos(sol) if sol else {}
+    if jup is None:
+        return None
+    choisis, refus = [], []
+    for t in cands:
+        if len(choisis) >= REGLE_NB:
+            break
+        t = dict(t)
+        ok, raison = v.filtre_fomo(t["chain"], jup.get(t["address"]) if t["chain"] == "solana" else None)
+        if ok and securite:
+            ok, raison = securite(t)
+            t["sec"] = re.sub(r"<[^>]+>", "", str(raison)).split("\n")[0][:80]
+        if ok and concentration:
+            ok, raison = concentration(t)
+        if not ok:
+            refus.append(f"${t['symbol']} : {re.sub(r'<[^>]+>', '', str(raison)).split(chr(10))[0][:60]}")
+            continue
+        choisis.append(t)
+    return choisis, refus, len(cands)
+
+
+def _frais_regle(valeur):
+    """Frais d'un ordre en fraction de la mise, pour un ordre valant `valeur` mises."""
+    return max(REGLE_FRAIS_PCT * valeur * REGLE_MISE, REGLE_FRAIS_MIN) / REGLE_MISE
+
+
+def resultat_token(tk):
+    """Gain net de frais en fraction de la mise (positions encore ouvertes au dernier relevé)."""
+    x = tk.get("x", 1.0)
+    final = tk["reste"] * x
+    frais = _frais_regle(1.0) + (_frais_regle(1.0) if tk["moitie"] else 0)
+    vendu = tk.get("vendu", final)            # valeur de la dernière vente (ou à venir)
+    if vendu * REGLE_MISE > REGLE_FRAIS_MIN:
+        frais += _frais_regle(vendu)
+    return tk["cash"] + final - 1.0 - frais
+
+
+def _lignes_regle(r):
+    lignes, total = [], 0.0
+    for tk in r["tokens"]:
+        g = resultat_token(tk)
+        total += g
+        etat = ("mort ☠️" if tk.get("mort") else
+                f"x{tk.get('x', 1):.2f} ({(tk.get('x', 1) - 1) * 100:+.0f} %)" + (" · moitié vendue à x2 ✅" if tk["moitie"] else ""))
+        lignes.append(f"   · ${html.escape(str(tk['symbol']))} : {etat} · net {g * REGLE_MISE:+.2f} €")
+    return lignes, total * REGLE_MISE
+
+
+def _mcaps(cles):
+    """{clé: mcap} pour une liste de clés « chaîne:adresse » ; une clé absente d'une réponse valide =
+    token sans pool (mort). Une chaîne qui ne répond pas est absente du résultat."""
+    par_chaine, res = {}, {}
+    for k in cles:
+        par_chaine.setdefault(k.split(":")[0], []).append(k.split(":", 1)[1])
+    for chaine, adrs in par_chaine.items():
+        d = v.get_json(f"{v.DS}/tokens/v1/{chaine}/{','.join(adrs[:30])}")
+        if not isinstance(d, list):
+            continue
+        meilleur = {}
+        for p in d:
+            b = (p.get("baseToken") or {}).get("address") or ""
+            k = v.key_of(chaine, b)
+            liq = (p.get("liquidity") or {}).get("usd") or 0
+            mc = p.get("marketCap") or p.get("fdv") or 0
+            if mc and (k not in meilleur or liq > meilleur[k][0]):
+                meilleur[k] = (liq, mc)
+        for a in adrs:
+            k = v.key_of(chaine, a)
+            res[k] = meilleur[k][1] if k in meilleur else 0.0
+    return res
+
+
+def suivre_regle():
+    """Toutes les heures : prix des tokens des fiches, moitié vendue à x2, tout vendu à J−1 (fictif)."""
+    now = time.time()
+    if now - _etat.get("regle_releve", 0) < REGLE_SUIVI_MIN * 60:
+        return
+    _etat["regle_releve"] = now
     maintenant = datetime.now(PARIS)
-    if maintenant.hour < 9:               # rappels à partir de 9 h (heure de Paris)
+    for r in (_etat.get("regle") or {}).values():
+        ouverts = [tk for tk in r["tokens"] if not tk.get("fini")]
+        if r.get("fini") or not ouverts:
+            r["fini"] = True
+            continue
+        mcs = _mcaps([tk["key"] for tk in ouverts])
+        reste_j = (date.fromisoformat(r["date"]) - maintenant.date()).days
+        sortie = reste_j < REGLE_SORTIE_J or (reste_j == REGLE_SORTIE_J and maintenant.hour >= 9)
+        for tk in ouverts:
+            if tk["key"] not in mcs:
+                continue                      # DexScreener muet : on reverra dans une heure
+            mc = mcs[tk["key"]]
+            if not mc:
+                tk.update(x=0.0, mort=True, fini=True, vendu=0.0, reste=0.0)
+                continue
+            tk["x"] = mc / tk["mcap0"]
+            tk["x_max"] = max(tk.get("x_max", 1.0), tk["x"])
+            if not tk["moitie"] and tk["x"] >= 2:
+                tk.update(moitie=True, cash=tk["cash"] + 1.0, reste=0.5)   # ordre de vente posé à x2
+            if sortie:
+                tk["vendu"] = tk["reste"] * tk["x"]
+                tk.update(cash=tk["cash"] + tk["vendu"], reste=0.0, fini=True)
+        r["fini"] = all(tk.get("fini") for tk in r["tokens"])
+
+
+def _message_fiche(e, jour, reste, liees, securite, concentration):
+    """(texte, entrée de suivi), ou None si Jupiter ne répond pas."""
+    res = choisir_tokens(e, securite, concentration)
+    if res is None:
+        return None
+    choisis, refus, n = res
+    veille = (jour - timedelta(days=REGLE_SORTIE_J)).strftime("%d/%m")
+    lignes = [f"🎬 <b>Grand événement : {html.escape(e['nom'])}</b> dans <b>{reste} jours</b> ({jour.strftime('%d/%m')})"]
+    if choisis:
+        lignes += [f"<b>La règle</b> : petite mise maintenant sur un ou plusieurs de ces tokens, moitié vendue à x2, "
+                   f"<b>tout vendu au plus tard le {veille}</b> (la veille).",
+                   f"🪙 Les {len(choisis)} plus sûrs du sujet (mcap ≥ {_usd(REGLE_MCAP_MIN)}, liq ≥ {_usd(REGLE_LIQ_MIN)}, "
+                   f"au moins 3 jours, achetables sur Fomo, sécurité et gros porteurs vérifiés) :"]
+        lignes += [f"   · {_ligne_evt(t)}" + (f"\n     🛡️ {html.escape(t['sec'])}" if t.get("sec") else "")
+                   for t in choisis]
+    else:
+        lignes.append(f"🪙 Aucun token ne passe les filtres ({n} candidat(s) assez gros"
+                      + (" : " + html.escape(" · ".join(refus[:3])) if refus else "")
+                      + "). <b>On ne joue pas cet événement</b>, rien à faire.")
+    if liees:
+        lignes.append("⚠️ Tu as déjà une position liée : " + ", ".join(f"${html.escape(x)}" for x in liees)
+                      + f". Prévois de la vendre au plus tard le {veille}.")
+    if choisis:
+        lignes.append(f"<i>GTA 6 : les tokens du sujet ont culminé 2 jours avant la sortie, puis perdu 70 à 90 %. "
+                      f"Je suis ces tokens en fictif ({REGLE_MISE:.0f} € chacun) pour mesurer la règle. "
+                      f"Pas un conseil : petite mise seulement.</i>")
+    r = {"nom": e["nom"], "date": e["date"], "fiche": datetime.now(PARIS).date().isoformat(), "fini": not choisis,
+         "refus": refus[:5],
+         "tokens": [{"key": t["key"], "symbol": t["symbol"], "chain": t["chain"], "url": t["url"],
+                     "mcap0": t["mcap"], "x": 1.0, "x_max": 1.0, "moitie": False, "cash": 0.0, "reste": 1.0}
+                    for t in choisis]}
+    return "\n".join(lignes), r
+
+
+def calendrier(envoyer, positions=None, securite=None, concentration=None):
+    """Événements majeurs : fiche J−14, point J−7, « vends » J−2 ; la veille et le jour J, seulement
+    si tu as une position liée. Les fêtes récurrentes n'ont aucun message (16/11)."""
+    maintenant = datetime.now(PARIS)
+    if maintenant.hour < 9:               # messages à partir de 9 h (heure de Paris)
         return
     auj = maintenant.date()
+    regles = _etat.setdefault("regle", {})
     for e in evenements():
+        if e.get("type") == "recurrent":
+            continue
         try:
             jour = date.fromisoformat(e["date"])
         except ValueError:
             continue
         reste = (jour - auj).days
-        if reste not in RAPPELS_J or e.get("type") == "recurrent":
-            continue                      # 16/11 (Alex) : pas de rappel pour les fêtes qui reviennent chaque année
-        cle = f"{_norm(e['nom'])}:{e['date']}:{reste}"
-        if cle in _etat["rappels"]:
+        if not 0 <= reste <= REGLE_FICHE_J:
             continue
-        _etat["rappels"][cle] = e["date"]
-        quand = {0: "c'est <b>aujourd'hui</b>", 1: "c'est <b>demain</b>"}.get(reste, f"dans <b>{reste} jours</b>")
-        lignes = [f"📅 <b>{html.escape(e['nom'])}</b> : {quand} ({jour.strftime('%d/%m')})"]
+        cle_e = f"{_norm(e['nom'])}:{e['date']}"
+        r = regles.get(cle_e)
         liees = _positions_liees(e, positions)
-        if liees:
-            conseil = {0: ". Ces tokens s'effondrent souvent le jour J : vends maintenant si ce n'est pas fait.",
-                       1: ". Si tu ne l'as pas encore vendue, c'est le moment."}.get(
-                reste, ". Prévois de vendre avant le jour J : la hype monte souvent jusqu'à quelques jours avant.")
-            lignes.append("⚠️ Tu as une position liée : " + ", ".join(f"${html.escape(s)}" for s in liees) + conseil)
-        if reste >= 7:
-            solides, total = tokens_evenement(e)
-            if solides:
-                lignes.append(f"🪙 Tokens solides sur le sujet (≥ {_usd(EVT_TOKEN_LIQ)} de liquidité, encore tradés) :")
-                lignes += [f"   · {_ligne_evt(t)}" for t in solides[:5]]
-                lignes.append("<i>Envoie l'adresse à Claude pour l'analyse avant d'acheter.</i>")
-            else:
-                lignes.append(f"🪙 Aucun token solide pour l'instant ({total} petit(s) token(s) sans liquidité ni volume).")
-            lignes.append("<i>La hype monte souvent à l'approche de la date, et retombe le jour J : "
-                          + ("c'est le bon moment pour regarder.</i>" if reste >= 14 else "vends avant.</i>"))
-        envoyer("\n".join(lignes))
+
+        def une_fois(etape):
+            cle = f"{cle_e}:{etape}"
+            if cle in _etat["rappels"]:
+                return False
+            _etat["rappels"][cle] = e["date"]
+            return True
+
+        # 1. la fiche, 14 jours avant (ou dès qu'un événement est ajouté, jusqu'à J−7)
+        if r is None and reste >= REGLE_FICHE_DERNIER_J:
+            fiche = _message_fiche(e, jour, reste, liees, securite, concentration)
+            if fiche is None:
+                print(f"[info] fiche {e['nom']} : Jupiter muet, nouvel essai au prochain passage")
+                continue
+            texte, regles[cle_e] = fiche
+            envoyer(texte)
+            continue
+        joue = bool(r and r["tokens"])
+        # 2. le point, 7 jours avant
+        recente = (auj - date.fromisoformat(r["fiche"])).days < 4 if r else True   # fiche tardive : pas de point juste après
+        if joue and REGLE_VENTE_J < reste <= REGLE_POINT_J and not recente and une_fois("point"):
+            lignes = [f"📍 <b>{html.escape(e['nom'])}</b> dans {reste} jours : où en sont les tokens de la fiche"]
+            lignes += _lignes_regle(r)[0]
+            lignes.append(f"<i>Rappel de la règle : tout vendre au plus tard le "
+                          f"{(jour - timedelta(days=REGLE_SORTIE_J)).strftime('%d/%m')}, même si ça monte encore.</i>")
+            envoyer("\n".join(lignes))
+        # 3. vendre : 2 jours avant (ou la veille si le message de J−2 n'est pas parti)
+        if joue and REGLE_SORTIE_J <= reste <= REGLE_VENTE_J and une_fois("vente"):
+            quand = "au plus tard <b>demain</b>" if reste == REGLE_VENTE_J else "<b>aujourd'hui</b>"
+            lignes = [f"⏰ <b>{html.escape(e['nom'])}</b> le {jour.strftime('%d/%m')} : vends tes tokens de "
+                      f"l'événement {quand}."]
+            lignes += _lignes_regle(r)[0]
+            if liees:
+                lignes.append("⚠️ Position liée encore ouverte : " + ", ".join(f"${html.escape(x)}" for x in liees))
+            lignes.append("<i>La hype retombe souvent avant le jour J (GTA 6 : sommet à J−2, puis −70 à −90 %).</i>")
+            envoyer("\n".join(lignes))
+            continue
+        # 4. la veille et le jour J : seulement si tu as encore une position liée
+        if reste <= 1 and liees and une_fois(f"positions{reste}"):
+            quand = "c'est <b>aujourd'hui</b>" if reste == 0 else "c'est <b>demain</b>"
+            envoyer(f"📅 <b>{html.escape(e['nom'])}</b> : {quand}. ⚠️ Tu as encore une position liée : "
+                    + ", ".join(f"${html.escape(x)}" for x in liees)
+                    + ". Ces tokens s'effondrent souvent le jour J : vends maintenant si ce n'est pas fait.")
+
+
+def resume_hebdo():
+    """Lignes pour le bilan de la semaine : grands événements à venir et résultats de la règle."""
+    auj = datetime.now(PARIS).date()
+    lignes = []
+    a_venir = []
+    for e in evenements():
+        try:
+            jour = date.fromisoformat(e["date"])
+        except ValueError:
+            continue
+        if e.get("type") != "recurrent" and 0 <= (jour - auj).days <= 60:
+            fiche = jour - timedelta(days=REGLE_FICHE_J)
+            a_venir.append(f"{html.escape(e['nom'])} le {jour.strftime('%d/%m')}"
+                           + (f" (fiche le {fiche.strftime('%d/%m')})" if fiche > auj else ""))
+    lignes.append("📅 À venir (60 jours) : " + (" · ".join(a_venir) if a_venir else "aucun grand événement"))
+    total, n = 0.0, 0
+    for r in sorted((_etat.get("regle") or {}).values(), key=lambda r: r["date"]):
+        if not r["tokens"]:
+            if r["date"] >= (auj - timedelta(days=30)).isoformat():
+                lignes.append(f"   · {html.escape(r['nom'])} : aucun token ne passait les filtres, pas joué")
+            continue
+        detail, eur = _lignes_regle(r)
+        total, n = total + eur, n + len(r["tokens"])
+        if r["date"] >= (auj - timedelta(days=30)).isoformat():
+            lignes.append(f"   · {html.escape(r['nom'])} ({'terminé' if r.get('fini') else 'en cours'}) : "
+                          f"<b>{eur:+.2f} €</b> net pour {len(r['tokens']) * REGLE_MISE:.0f} € fictifs")
+            lignes += ["  " + x for x in detail]
+    if n:
+        lignes.append(f"   → depuis le début : <b>{total:+.2f} €</b> pour {n * REGLE_MISE:.0f} € fictifs misés")
+    return lignes
 
 
 # ---------------------------------------------------------------- avant / après (option 6 du plan)
@@ -508,6 +735,14 @@ def mesurer(envoyer):
                 jp = max(mc, key=lambda j: mc[j])
                 lignes.append(f"   · ${html.escape(str(s['symbol']))} (suivi depuis J{d0:+d}) : veille {pc(-1)} · "
                               f"jour J {pc(0)} · J+3 {pc(3)} · J+7 {pc(7)} · plus haut à J{jp:+d}")
+            r = (_etat.get("regle") or {}).get(cle)
+            if r and r["tokens"]:
+                detail, eur = _lignes_regle(r)
+                lignes.append(f"🧪 <b>La règle</b> (fictif, {REGLE_MISE:.0f} € par token, achat à la fiche, tout vendu "
+                              f"la veille) : <b>{eur:+.2f} €</b> net de frais")
+                lignes += detail
+            elif r:
+                lignes.append("🧪 La règle : aucun token ne passait les filtres, on n'a rien joué.")
             lignes.append("<i>Variation de la mcap depuis le premier relevé (jusqu'à J−30), une fois par jour, "
                           "sur les plus gros tokens du sujet. Sert à savoir s'il vaut mieux acheter tôt et revendre "
                           "avant le jour J.</i>")
@@ -515,9 +750,12 @@ def mesurer(envoyer):
 
 
 # ---------------------------------------------------------------- appelé par la boucle principale
-def tick(envoyer, positions=None):
-    for nom, f in (("calendrier", lambda: calendrier(envoyer, positions)), ("radar", lambda: radar(envoyer)),
-                   ("suivis", lambda: suivis(envoyer)), ("mesures", lambda: mesurer(envoyer))):
+def tick(envoyer, positions=None, securite=None, concentration=None):
+    """securite et concentration : les vérifications du bot (alertes.securite, attente.solana_tracker),
+    passées en paramètre pour éviter les imports croisés."""
+    for nom, f in (("calendrier", lambda: calendrier(envoyer, positions, securite, concentration)),
+                   ("radar", lambda: radar(envoyer)), ("suivis", lambda: suivis(envoyer)),
+                   ("règle", suivre_regle), ("mesures", lambda: mesurer(envoyer))):
         try:
             f()
         except Exception as e:            # une source en panne ne doit rien bloquer
@@ -549,8 +787,10 @@ def cmd_evenements(envoyer):
     lignes = ["📅 <b>Événements à venir</b>"]
     for e in a_venir:
         jour = date.fromisoformat(e["date"])
+        fiche = jour - timedelta(days=REGLE_FICHE_J)
         lignes.append(f"· {jour.strftime('%d/%m/%Y')} {html.escape(e['nom'])}"
-                      + (" <i>(chaque année, sans rappel)</i>" if e.get("type") == "recurrent" else ""))
+                      + (" <i>(chaque année, sans message)</i>" if e.get("type") == "recurrent" else
+                         f" <i>(fiche le {fiche.strftime('%d/%m')})</i>" if fiche.isoformat() > auj else ""))
     lignes.append("Ajouter : <code>/evenement AAAA-MM-JJ Nom mots,clés</code> · retirer : <code>/oublie Nom</code>")
     envoyer("\n".join(lignes))
 
