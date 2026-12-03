@@ -5,6 +5,7 @@ par trade ». C'est la règle connue de l'IBS (position de la clôture dans la b
 Règles testées (achats et ventes à la clôture, sans regarder l'avenir) :
   · achat si IBS < 0,2 ; vente à la clôture du premier jour où IBS > 0,8 ;
   · stop au plus bas du jour d'achat (exécuté au stop, ou à l'ouverture si elle est déjà en dessous).
+Variante sans stop (x1 et x2), car le stop sous le plus bas est collé à la clôture.
 Taille : (1) tout le capital, sans levier ; (2) « 4 % de risque » : position = 4 % du capital / distance du stop,
 plafonnée à x4 de levier (c'est ce qui permet de battre « garder » sur la vidéo).
 Frais par aller-retour : 0, 0,02 % (courtier ETF ou Hyperliquid mode croissance), 0,118 % (perps Fomo).
@@ -45,7 +46,7 @@ def simule(b, frais, mode):
         if pos:
             entree, stop, lev = pos
             sortie = None
-            if l <= stop:
+            if stop and l <= stop:
                 sortie = min(o, stop)
             elif (c - l) / (h - l) > 0.8:
                 sortie = c
@@ -61,8 +62,11 @@ def simule(b, frais, mode):
         courbe.append((t, cap))
         if (c - l) / (h - l) < 0.2 and i > 0:
             dist = (c - l) / c
-            lev = 1.0 if mode == 1 else min(4.0, 0.04 / max(dist, 1e-4))
-            pos, pos_cap = (c, l * 0.999, lev), cap
+            if mode in (1, 2):
+                lev, stop = (1.0 if mode == 1 else min(4.0, 0.04 / max(dist, 1e-4))), l * 0.999
+            else:
+                lev, stop = (1.0 if mode == 3 else 2.0), None
+            pos, pos_cap = (c, stop, lev), cap
             levs.append(lev)
     return trades, courbe, (statistics.fmean(levs) if levs else 0)
 
@@ -89,7 +93,7 @@ for s in TICKERS:
         ans = (bb[-1][0] - bb[0][0]) / (365.25 * 86400)
         g_an, g_creux = resume([(x[0], x[4]) for x in bb], ans)
         print(f"   {lab:13} garder {g_an * 100:+5.1f} %/an (pire chute {g_creux * 100:.0f} %)")
-        for mode, nom in ((1, "tout le capital"), (2, "4 % de risque, x4 max")):
+        for mode, nom in ((1, "stop serré, x1"), (2, "stop serré, 4 % risque"), (3, "sans stop, x1"), (4, "sans stop, x2")):
             for f in FRAIS:
                 tr, courbe, lev = simule(bb, f, mode)
                 if len(tr) < 10:
