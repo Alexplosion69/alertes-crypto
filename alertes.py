@@ -110,6 +110,9 @@ REVUE_TS = 1795388340              # 22/11/2026 23 h 59 (Paris)
 REVUE2_TS = 1796943540             # 10/12/2026 23 h 59 (Paris) : 2e point pour la liste d'attente (option 24)
 SMART_STRICT_DEPUIS = 1793552400   # 01/11 17 h UTC : nouvelle définition des smart wallets
 BILAN_HEURE_UTC = 7           # bilan quotidien vers 9 h (heure d'été) / 8 h (heure d'hiver)
+PISTES_ARRETEES = True        # 11/12 (point du 10/12, accord d'Alex) : Repli et ses tirages/jumeaux, test Momentum,
+                              # wallets gagnants, Meteora fictif, achats fictifs Jupiter et tests à blanc arrêtés
+                              # (critères ratés ou question réglée). Restent : positions, événements, tendance, fin de mois.
 BILAN_HEBDO_JOUR = 0          # 01/12 mode calme (attente.MODE_CALME) : bilan court le lundi seulement ;
                               # les autres jours, les mesures sont mises à jour sans rien envoyer
 # noms trop génériques (clonés en permanence, ce n'est pas un narratif)
@@ -504,7 +507,7 @@ def cycle(st, sent_this_hour, sv, pf):
     for k, w in st["watch"].items():
         if k not in cands:
             cands[k] = {"chain": w["chain"], "address": w["address"], "sources": ["suivi"], "boost": 0}
-    recrues = attente.recruter(st, now)     # univers élargi : tokens installés vus sur Jupiter (1 fois/h)
+    recrues = [] if PISTES_ARRETEES else attente.recruter(st, now)     # univers élargi : tokens installés vus sur Jupiter (1 fois/h)
     for adr in recrues:
         c = cands.setdefault(v.key_of("solana", adr), {"chain": "solana", "address": adr, "sources": [], "boost": 0})
         if "installe_jupiter" not in c["sources"]:
@@ -622,20 +625,23 @@ def cycle(st, sent_this_hour, sv, pf):
     r = suivi.rafraichir(sv, [st["alerts"], pf["signaux"]])
     if r:
         frais, morts, fins = r
-        portefeuilles.resoudre(pf, sv)          # avant de retirer les morts (dernier plus haut)
+        if not PISTES_ARRETEES:
+            portefeuilles.resoudre(pf, sv)      # avant de retirer les morts (dernier plus haut)
         for k in morts:
             devs.marquer_mort(k)
         suivi.retirer(sv, morts + fins)
         nb_s = alertes_survivants(st, sv, frais, sent_this_hour) if SURVIVANTS_ACTIFS else 0
-        attente.tick(st, sv, frais, securite, telegram, lambda t: suivi.ajouter(sv, t, garder=True),
-                     smart_set=portefeuilles.smart(pf))
-        momentum_observation(st, sv, frais, sent_this_hour)
+        if not PISTES_ARRETEES:
+            attente.tick(st, sv, frais, securite, telegram, lambda t: suivi.ajouter(sv, t, garder=True),
+                         smart_set=portefeuilles.smart(pf))
+            momentum_observation(st, sv, frais, sent_this_hour)
         n_w, n_smart = portefeuilles.stats(pf)
         print(f"suivi : {len(sv['tokens'])} tokens, {len(morts)} morts, {nb_s} survivant(s) ; "
               f"wallets : {n_w} observés, {n_smart} smart")
 
     try:                                   # Meteora en simulation (aucun argent engagé)
-        meteora_sim.tick(st, sv, frais if r else None, attente.forme, telegram)
+        if not PISTES_ARRETEES:
+            meteora_sim.tick(st, sv, frais if r else None, attente.forme, telegram)
     except Exception as e:
         print(f"[warn] meteora simulé : {type(e).__name__}")
     try:                                   # verdicts de l'analyste Claude (option 4)
@@ -643,18 +649,19 @@ def cycle(st, sent_this_hour, sv, pf):
             save_state(st)                 # tout de suite : un redémarrage ne doit pas renvoyer le verdict
     except Exception as e:
         print(f"[warn] analyste Claude : {type(e).__name__}")
-    try:                                   # faux ordres Jupiter : le garde-fou en répétition
-        faux_ordres.tick(st)
-    except Exception as e:
-        print(f"[warn] faux ordres : {type(e).__name__}")
-    try:
-        faux_ordres_rh.tick(st, pf)
-    except Exception as e:
-        print(f"[warn] faux ordres Robinhood : {type(e).__name__}")
-    try:                                   # 16/11 : avis du filtre Fomo sur les signaux de l'heure
-        annoter_fomo(st)
-    except Exception as e:
-        print(f"[warn] filtre Fomo : {type(e).__name__}")
+    if not PISTES_ARRETEES:
+        try:                               # faux ordres Jupiter : le garde-fou en répétition
+            faux_ordres.tick(st)
+        except Exception as e:
+            print(f"[warn] faux ordres : {type(e).__name__}")
+        try:
+            faux_ordres_rh.tick(st, pf)
+        except Exception as e:
+            print(f"[warn] faux ordres Robinhood : {type(e).__name__}")
+        try:                               # 16/11 : avis du filtre Fomo sur les signaux de l'heure
+            annoter_fomo(st)
+        except Exception as e:
+            print(f"[warn] filtre Fomo : {type(e).__name__}")
     try:                                   # piste A : tendance des grosses cryptos, en simulation
         tendance_sim.tick(st, telegram)
     except Exception as e:
@@ -670,6 +677,8 @@ def cycle(st, sent_this_hour, sv, pf):
         ok = telegram(texte)
         sent_this_hour[0] += 1 if ok else 0
         return ok
+    if PISTES_ARRETEES:
+        return
     portefeuilles.collecter(pf, sv, securite, envoyer)
     try:
         jumeaux_wallets(st, sv, pf)
@@ -1273,13 +1282,15 @@ def bilan_quotidien(st, sv, pf, forcer=False):
             lignes += evenements.resume_hebdo()
         except Exception as e:
             lignes.append(f"indisponible ({type(e).__name__})")
-        lignes += ["", "<b>④ Dernier test memecoins</b>"]
-        lignes += bilan_test_momentum(st, strat)
+        if not PISTES_ARRETEES:
+            lignes += ["", "<b>④ Dernier test memecoins</b>"]
+            lignes += bilan_test_momentum(st, strat)
         pf_pos = positions.charger()
         j = positions.journal_txt(pf_pos, jours=7)
-        lignes += ["", "<b>⑤ Tes trades</b>", (j or "📒 Aucun trade fermé cette semaine")
+        lignes += ["", "<b>④ Tes trades</b>", (j or "📒 Aucun trade fermé cette semaine")
                    + f" · {len(pf_pos['positions'])} position(s) ouverte(s)"]
-        lignes.append("\n<i>Le bilan complet (Repli, wallets, filtres…) : envoie /bilan.</i>")
+        lignes.append("\n<i>Les pistes memecoins automatiques sont arrêtées depuis le 11/12 (critères ratés) ; "
+                      "leurs derniers chiffres restent dans /bilan.</i>")
         if envoyer_long("\n".join(lignes)):
             st["dernier_bilan"] = jour
         else:
@@ -1289,6 +1300,9 @@ def bilan_quotidien(st, sv, pf, forcer=False):
               "<i>La question : la stratégie Repli fait-elle mieux que des tokens tirés au hasard ? "
               "Rien n'est acheté pour de vrai tant qu'elle ne l'a pas prouvé.</i>",
               "", "<b>① La course : Repli contre hasard</b>"]
+    if PISTES_ARRETEES:
+        lignes.insert(1, "⛔ <i>Repli, test Momentum, wallets, Meteora et achats fictifs arrêtés le 11/12 "
+                         "(critères ratés au point du 10/12) : derniers chiffres enregistrés, plus de nouveaux signaux.</i>")
     lignes += strat(att, "🎯 Signaux Repli (token installé qui a monté puis replié de 15 à 35 %)")
     lignes += strat(tem, "🎲 Tirages au hasard (1 par heure, mêmes filtres de base)")
     ma, mt = moy(att), moy(tem)
@@ -1473,7 +1487,7 @@ def main(mode):
                     save_state(st)
                 except Exception as e:
                     print(f"[warn] bilan demandé en erreur : {e!r}")
-            if time.time() - st.get("_fo_rapide", 0) >= 60:   # garde-fou en répétition : prix vérifiés chaque minute
+            if not PISTES_ARRETEES and time.time() - st.get("_fo_rapide", 0) >= 60:   # garde-fou en répétition : prix vérifiés chaque minute
                 st["_fo_rapide"] = time.time()
                 try:
                     faux_ordres.tick(st)
