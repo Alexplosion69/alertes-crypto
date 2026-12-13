@@ -5,10 +5,11 @@
 # Les mots-clés servent à repérer les tokens, tes positions et l'actu du jour J (évite les mots trop courants).
 # Ajouter depuis Telegram : /evenement 2026-11-19 GTA 6 gta6,gta (ajouté comme majeur) · retirer : /oublie Nom
 # N'ajoute que des dates confirmées. À surveiller (Musk : Tesla, SpaceX/Starship, xAI ; grosses sorties de jeux
-# et de films ; grandes finales) : Starship vol 16 (NET 16 décembre selon la liste CADENA, pas de date officielle SpaceX),
-# Grok 4.8 (en bêta, teaser non officiel évoquant le 9 décembre) et Grok 5 (pas de date), présentation Optimus V3
-# (toujours pas de date), annonce d'une fusion SpaceX-Tesla (visée « avant Noël » selon CNBC, rien de conclu),
-# premières ventes de Cybercab (décembre, sans jour), résultats T4 Tesla (fin janvier, date pas encore publiée).
+# et de films ; grandes finales) : Starship vol 16 (NET 16 décembre d'après la FAA, avis aux navigants du 16 au 22 déc.
+# 22h-23h55 heure de Paris, pas encore de date SpaceX ni de licence), Grok 4.8 (toujours en bêta, aucune date xAI)
+# et Grok 5 (Musk : « dans 2 ou 3 mois » le 10/11, pas de date), présentation Optimus V3 (toujours pas de date),
+# premières ventes de Cybercab (décembre, sans jour), résultats T4 Tesla (27 janvier attendu, pas encore confirmé
+# par Tesla). Fusion SpaceX-Tesla abandonnée le 7 décembre (dépôt Tesla).
 2026-10-31 | Halloween | halloween, halloweek, spooky, pumpkin | recurrent
 2026-11-03 | Élections de mi-mandat aux États-Unis | midterms, election, vote | recurrent
 2026-11-15 | Solana Breakpoint (Londres) | breakpoint | recurrent
@@ -23,7 +24,8 @@
 2027-01-01 | Nouvel an | newyear, 2027 | recurrent
 2027-02-14 | Saint-Valentin | valentine, love | recurrent
 2027-02-14 | Super Bowl LXI (mi-temps de Jay-Z) | superbowl, jayz, halftime | recurrent
-2027-02-16 | Sortie de God of War Laufey (PS5) | godofwar, kratos, laufey | majeur
 2027-02-23 | Sortie de Fable (Xbox, PS5, PC) | fable, albion, playground | majeur
+2027-03-14 | 99e cérémonie des Oscars | oscars, academyawards | recurrent
+2027-05-20 | Sortie de God of War Laufey (PS5, reportée du 16/02) | godofwar, kratos, laufey | majeur
 2027-06-30 | Shrek 5 | shrek | majeur
 2027-12-17 | Avengers: Secret Wars | secretwars, avengers | majeur
