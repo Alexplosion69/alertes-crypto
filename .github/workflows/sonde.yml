@@ -1,6 +1,6 @@
 name: Sonde serveur (diagnostic)
 
-# Petits contrôles ponctuels sur le serveur (tailles des fichiers, API disponibles). Ne modifie rien.
+# Petits contrôles ponctuels sur le serveur (ce qui tourne, mémoire, disque). Ne modifie rien.
 on:
   workflow_dispatch:
 
@@ -13,6 +13,19 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          ls -la /home/bot/app/alertes | grep -v positions
-          df -h / | tail -1
-          curl -s "https://api.geckoterminal.com/api/v2/networks/solana/tokens/4kjruqGHDsSqkMdFfCjV7Vb62HPFhtXyWc2t6JpQzDnz/info" | jq -c '.data.attributes | {holders, gt_score, keys: keys}'
+          echo "=== machine ==="; uptime; nproc; free -m | head -3; df -h / | tail -1
+          echo "=== services actifs (hors système) ==="
+          systemctl list-units --type=service --state=running --no-pager --no-legend | grep -vE "systemd-|dbus|cron|ssh|getty|polkit|rsyslog|udisks|multipathd|networkd|resolved|snapd|unattended|qemu|chrony|serial|user@" | cut -c1-120
+          echo "=== services désactivés ou en échec ==="
+          systemctl list-units --type=service --all --no-pager --no-legend | grep -E "bot-|actions" | cut -c1-120
+          echo "=== minuteries ==="
+          systemctl list-timers --no-pager --no-legend | grep -vE "systemd-|apt|man-db|fstrim|logrotate|motd|update-notifier|e2scrub|fwupd|sysstat|dpkg" | cut -c1-140
+          sudo -u bot crontab -l 2>/dev/null | grep -v "^#" || echo "(pas de crontab bot)"
+          echo "=== programmes qui prennent le plus de mémoire / processeur ==="
+          ps -eo pid,user,%cpu,%mem,rss,etime,comm --sort=-rss | head -12
+          echo "=== processeur moyen par service depuis leur démarrage ==="
+          for s in bot-crypto bot-enregistreur bot-smart; do systemctl show $s -p ActiveState -p ActiveEnterTimestamp -p CPUUsageNSec -p MemoryCurrent -p NRestarts 2>/dev/null | tr '\n' ' '; echo " <- $s"; done
+          echo "=== taille des données ==="
+          du -sh /home/bot/app/* 2>/dev/null | sort -h | tail -8
+          du -sh /home/bot/app/alertes/* 2>/dev/null | grep -v positions | sort -h | tail -12
+          sudo journalctl --disk-usage
