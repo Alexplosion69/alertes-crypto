@@ -5,11 +5,10 @@
 # Les mots-clés servent à repérer les tokens, tes positions et l'actu du jour J (évite les mots trop courants).
 # Ajouter depuis Telegram : /evenement 2026-11-19 GTA 6 gta6,gta (ajouté comme majeur) · retirer : /oublie Nom
 # N'ajoute que des dates confirmées. À surveiller (Musk : Tesla, SpaceX/Starship, xAI ; grosses sorties de jeux
-# et de films ; grandes finales) : Starship vol 16 (NET 16 décembre d'après la FAA, avis aux navigants du 16 au 22 déc.
-# 22h-23h55 heure de Paris, pas encore de date SpaceX ni de licence), Grok 4.8 (toujours en bêta, aucune date xAI)
-# et Grok 5 (Musk : « dans 2 ou 3 mois » le 10/11, pas de date), présentation Optimus V3 (toujours pas de date),
-# premières ventes de Cybercab (décembre, sans jour), résultats T4 Tesla (27 janvier attendu, pas encore confirmé
-# par Tesla). Fusion SpaceX-Tesla abandonnée le 7 décembre (dépôt Tesla).
+# et de films ; grandes finales) : Grok 4.8 (toujours en test limité, aucune date xAI) et Grok 5 (Musk : « dans 2 ou 3 mois »
+# le 10/11, pas de date ; xAI en est à Grok 4.7), présentation Optimus V3 (toujours pas de date), livraisons Cybercab
+# aux particuliers (fin 2026, sans jour), résultats T4 Tesla (27 janvier attendu, pas encore confirmé par Tesla),
+# Starship vol 16 : si report après le 22/12, SpaceX reprend le 4 janvier. Fusion SpaceX-Tesla abandonnée le 7 décembre.
 2026-10-31 | Halloween | halloween, halloweek, spooky, pumpkin | recurrent
 2026-11-03 | Élections de mi-mandat aux États-Unis | midterms, election, vote | recurrent
 2026-11-15 | Solana Breakpoint (Londres) | breakpoint | recurrent
@@ -20,12 +19,14 @@
 2026-12-10 | Lancement des courses Cybercab à Miami (annonce officielle @robotaxi « 12/10 ») | cybercab, robotaxi, miami | majeur
 2026-12-10 | The Game Awards | gameawards, goty | recurrent
 2026-12-18 | Avengers: Doomsday et Dune: Part Three | avengers, doomsday, dune, dunesday, marvel | majeur
+2026-12-20 | Starship vol 16 (double rattrapage booster + vaisseau ; fenêtre 22h00-23h15 heure de Paris, secours 21 et 22/12) | starship, spacex, superheavy, mechazilla | majeur
 2026-12-25 | Noël | christmas, santa, xmas, noel | recurrent
 2027-01-01 | Nouvel an | newyear, 2027 | recurrent
 2027-02-14 | Saint-Valentin | valentine, love | recurrent
 2027-02-14 | Super Bowl LXI (mi-temps de Jay-Z) | superbowl, jayz, halftime | recurrent
 2027-02-23 | Sortie de Fable (Xbox, PS5, PC) | fable, albion, playground | majeur
 2027-03-14 | 99e cérémonie des Oscars | oscars, academyawards | recurrent
+2027-03-19 | Sortie du film Sonic the Hedgehog 4 | sonic, sonic4, knuckles, sega | majeur
 2027-05-20 | Sortie de God of War Laufey (PS5, reportée du 16/02) | godofwar, kratos, laufey | majeur
 2027-06-30 | Shrek 5 | shrek | majeur
 2027-12-17 | Avengers: Secret Wars | secretwars, avengers | majeur
