@@ -4,6 +4,8 @@ Chaque samedi soir, un agent Claude propose 3 à 5 idées de stratégies ; `mote
 Aucun argent réel, aucun ordre. Le bot (branche main) n'est jamais modifié d'ici.
 
 - `idees/` : une idée par fichier, avec sa raison écrite avant le test. Le format est en tête de `moteur.py`.
+- `controles.py` → `CONTROLES.md` : contre-visite des idées validées (achat à l'ouverture du lendemain, frais doublés).
+  Une idée « fragile » ne part pas en simulation dans le bot.
 - `resultats/`, `JOURNAL.md`, `etat.json`, `DERNIER_LANCEMENT.txt` : écrits par le serveur après chaque poussée.
 
 ## Règles

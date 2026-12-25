@@ -4,7 +4,7 @@ name: Labo (tester les idées)
 on:
   push:
     branches: [claude/labo]
-    paths: ["idees/**", "moteur.py", ".github/workflows/labo.yml"]
+    paths: ["idees/**", "moteur.py", "controles.py", ".github/workflows/labo.yml"]
   workflow_dispatch:
 concurrency: {group: labo, cancel-in-progress: false}
 permissions:
@@ -18,9 +18,11 @@ jobs:
         with: {ref: claude/labo}
       - name: Tester
         run: PYTHONDONTWRITEBYTECODE=1 /home/bot/app/.venv/bin/python -u moteur.py 2>&1 | tee DERNIER_LANCEMENT.txt
+      - name: Contre-visite des idées validées
+        run: PYTHONDONTWRITEBYTECODE=1 /home/bot/app/.venv/bin/python -u controles.py
       - name: Enregistrer les résultats
         run: |
           git config user.name "labo" && git config user.email "labo@users.noreply.github.com"
-          git add resultats JOURNAL.md etat.json DERNIER_LANCEMENT.txt
+          git add resultats JOURNAL.md etat.json CONTROLES.md DERNIER_LANCEMENT.txt
           git diff --cached --quiet || git commit -q -m "Résultats du labo"
           git pull -q --rebase origin claude/labo && git push -q origin HEAD:claude/labo
