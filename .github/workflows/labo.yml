@@ -1,0 +1,26 @@
+name: Labo (tester les idées)
+# Chaque poussée sur claude/labo teste les nouvelles idées sur le serveur, puis enregistre les résultats ici.
+# Ne touche pas au bot (branche main) et ne lit pas sa mémoire.
+on:
+  push:
+    branches: [claude/labo]
+    paths: ["idees/**", "moteur.py", ".github/workflows/labo.yml"]
+  workflow_dispatch:
+concurrency: {group: labo, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  labo:
+    runs-on: [self-hosted, hetzner]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: claude/labo}
+      - name: Tester
+        run: PYTHONDONTWRITEBYTECODE=1 /home/bot/app/.venv/bin/python -u moteur.py 2>&1 | tee DERNIER_LANCEMENT.txt
+      - name: Enregistrer les résultats
+        run: |
+          git config user.name "labo" && git config user.email "labo@users.noreply.github.com"
+          git add resultats JOURNAL.md etat.json DERNIER_LANCEMENT.txt
+          git diff --cached --quiet || git commit -q -m "Résultats du labo"
+          git pull -q --rebase origin claude/labo && git push -q origin HEAD:claude/labo
