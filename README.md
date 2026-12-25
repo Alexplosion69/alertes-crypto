@@ -9,8 +9,8 @@ Aucun argent réel, aucun ordre. Le bot (branche main) n'est jamais modifié d'i
 - `resultats/`, `JOURNAL.md`, `etat.json`, `DERNIER_LANCEMENT.txt` : écrits par le serveur après chaque poussée.
 
 ## Règles
-1. Pas plus de 5 idées par semaine, choisies avant de voir le moindre résultat (exception : la série de départ de 25
-   idées du 26/12/2026, écrites toutes ensemble avant le premier test).
+1. Pas plus de 5 idées par semaine, choisies avant de voir le moindre résultat (exception : les deux séries de
+   départ du 26/12/2026, 25 puis 20 idées, chacune écrite en entier avant son test).
 2. Une idée ratée reste ratée : pas de retouche de réglages pour la faire passer. Une vraie variante est une nouvelle
    idée, avec sa propre raison, et elle compte dans le total.
 3. `moteur.py`, les résultats et le journal ne se modifient pas à la main. Dans `outils_labo.py`, on peut ajouter une
