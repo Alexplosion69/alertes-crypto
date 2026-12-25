@@ -35,6 +35,7 @@ import faux_ordres_rh
 import tendance_sim
 import fin_de_mois_sim
 import orb_sim
+import ibs_sim
 import baleines
 import devs
 import evenements
@@ -671,6 +672,10 @@ def cycle(st, sent_this_hour, sv, pf):
         orb_sim.tick(st)
     except Exception as e:
         print(f"[warn] range d'ouverture : {type(e).__name__} {str(e)[:120]}")
+    try:                                   # 26/12 : clôture près du plus bas sur les indices US, en simulation
+        ibs_sim.tick(st)
+    except Exception as e:
+        print(f"[warn] clôture près du plus bas : {type(e).__name__} {str(e)[:120]}")
     try:                                   # 17/11 : effet « fin de mois » sur SPY et QQQ, en simulation
         fin_de_mois_sim.tick(st, telegram)
     except Exception as e:
@@ -1284,18 +1289,24 @@ def bilan_quotidien(st, sv, pf, forcer=False):
         lignes += fin_de_mois_sim.bilan(st) or ["pas encore de données"]
         lignes += ["", "<b>③ Range d'ouverture sur les indices US</b>"]
         lignes += orb_sim.bilan(st)
-        lignes += ["", "<b>④ Grands événements</b> (fiche 14 jours avant, tout vendu la veille)"]
+        lignes += ["", "<b>④ Clôture près du plus bas</b>"]
+        lignes += ibs_sim.bilan(st)
+        lignes += ["", "<b>⑤ Grands événements</b> (fiche 14 jours avant, tout vendu la veille)"]
         try:
             lignes += evenements.resume_hebdo()
         except Exception as e:
             lignes.append(f"indisponible ({type(e).__name__})")
         if not PISTES_ARRETEES:
-            lignes += ["", "<b>④ Dernier test memecoins</b>"]
+            lignes += ["", "<b>Dernier test memecoins</b>"]
             lignes += bilan_test_momentum(st, strat)
         pf_pos = positions.charger()
         j = positions.journal_txt(pf_pos, jours=7)
-        lignes += ["", "<b>⑤ Tes trades</b>", (j or "📒 Aucun trade fermé cette semaine")
+        lignes += ["", "<b>⑥ Tes trades</b>", (j or "📒 Aucun trade fermé cette semaine")
                    + f" · {len(pf_pos['positions'])} position(s) ouverte(s)"]
+        try:
+            lignes += ["", ibs_sim.ligne_labo()]
+        except Exception as e:
+            print(f"[warn] ligne du labo : {type(e).__name__}")
         lignes.append("\n<i>Les pistes memecoins automatiques sont arrêtées depuis le 11/12 (critères ratés) ; "
                       "leurs derniers chiffres restent dans /bilan.</i>")
         if envoyer_long("\n".join(lignes)):
@@ -1365,6 +1376,7 @@ def bilan_quotidien(st, sv, pf, forcer=False):
     lignes += tendance_sim.bilan(st)
     lignes += fin_de_mois_sim.bilan(st)
     lignes += orb_sim.bilan(st)
+    lignes += ibs_sim.bilan(st)
     lignes += faux_ordres.bilan(st)
     lignes += faux_ordres_rh.bilan(st)
     lignes += meteora_sim.bilan(st)
