@@ -1,0 +1,66 @@
+{
+ "nom": "Cryptos au-dessus de leur moyenne 100 jours",
+ "raison": "Les hausses et les baisses des cryptos durent des mois, portées par l'arrivée ou le départ des particuliers.",
+ "univers": "crypto",
+ "empreinte": "93281805a6d31680",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 3027,
+  "ordres": 611,
+  "investi": 0.446,
+  "par_an": 0.5192,
+  "chute": -0.613,
+  "cumul": 150.8472,
+  "garder_cumul": 660.4393,
+  "garder_sharpe": 1.1,
+  "garder_par_an": 0.7171,
+  "garder_chute": -0.884,
+  "sharpe": 1.1,
+  "moities": [
+   0.4752,
+   0.5952
+  ],
+  "sans_10_meilleurs_jours": 0.3526,
+  "hasard_par_an": 0.2592,
+  "moyenne_par_an": 0.5352,
+  "p": 0.0255
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 1453,
+  "ordres": 522,
+  "investi": 0.485,
+  "par_an": 0.0893,
+  "chute": -0.38,
+  "cumul": 0.6378,
+  "garder_cumul": 1.0469,
+  "garder_sharpe": 0.5,
+  "garder_par_an": 0.1323,
+  "garder_chute": -0.744,
+  "sharpe": 0.43,
+  "moities": [
+   0.2887,
+   -0.0216
+  ],
+  "sans_10_meilleurs_jours": -0.0065,
+  "hasard_par_an": 0.0858,
+  "moyenne_par_an": 0.1334,
+  "p": 0.2699
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0031)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "reserve_ouverte": true,
+ "verdict": "ratée",
+ "pourquoi": "échoue sur les années gardées de côté"
+}

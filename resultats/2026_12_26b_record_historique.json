@@ -1,0 +1,37 @@
+{
+ "nom": "Près du record de l'année",
+ "raison": "Beaucoup vendent dès qu'un prix retrouve son sommet, ce qui freine la hausse, puis elle reprend une fois ces vendeurs épuisés.",
+ "univers": "pays",
+ "empreinte": "3ea6894be11f09d8",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 5736,
+  "ordres": 3822,
+  "investi": 0.237,
+  "par_an": 0.0051,
+  "chute": -0.294,
+  "cumul": 0.1238,
+  "garder_cumul": 4.2436,
+  "garder_sharpe": 0.44,
+  "garder_par_an": 0.0755,
+  "garder_chute": -0.608,
+  "sharpe": 0.13,
+  "moities": [
+   0.0274,
+   -0.0147
+  ],
+  "sans_10_meilleurs_jours": -0.0014,
+  "hasard_par_an": 0.0099,
+  "moyenne_par_an": 0.0063,
+  "p": 0.5897
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

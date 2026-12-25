@@ -1,0 +1,37 @@
+{
+ "nom": "La semaine des options",
+ "raison": "Avant le troisième vendredi du mois, les banques qui ont vendu des options ajustent leurs couvertures, plutôt dans le sens de la hausse.",
+ "univers": "indices_us",
+ "empreinte": "39b222e4a14c60a0",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 2614,
+  "investi": 0.187,
+  "par_an": 0.0059,
+  "chute": -0.321,
+  "cumul": 0.1644,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": 0.11,
+  "moities": [
+   -0.0037,
+   0.0221
+  ],
+  "sans_10_meilleurs_jours": -0.0095,
+  "hasard_par_an": 0.0061,
+  "moyenne_par_an": 0.0092,
+  "p": 0.3943
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

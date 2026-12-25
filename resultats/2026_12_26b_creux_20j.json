@@ -1,0 +1,66 @@
+{
+ "nom": "Plus bas de 20 jours, sortie au plus haut de 5 jours",
+ "raison": "Un nouveau plus bas déclenche les ordres stop de beaucoup de monde en même temps, ce qui pousse le prix trop loin.",
+ "univers": "indices_us",
+ "empreinte": "9ae8222385219df9",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 1434,
+  "investi": 0.19,
+  "par_an": 0.045,
+  "chute": -0.345,
+  "cumul": 2.129,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": 0.45,
+  "moities": [
+   0.0626,
+   0.0381
+  ],
+  "sans_10_meilleurs_jours": 0.0238,
+  "hasard_par_an": 0.0125,
+  "moyenne_par_an": 0.0504,
+  "p": 0.0005
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 496,
+  "investi": 0.185,
+  "par_an": 0.0276,
+  "chute": -0.26,
+  "cumul": 0.2423,
+  "garder_cumul": 1.9633,
+  "garder_sharpe": 0.76,
+  "garder_par_an": 0.1462,
+  "garder_chute": -0.363,
+  "sharpe": 0.28,
+  "moities": [
+   0.0259,
+   0.0452
+  ],
+  "sans_10_meilleurs_jours": -0.0351,
+  "hasard_par_an": 0.0234,
+  "moyenne_par_an": 0.0355,
+  "p": 0.3158
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0031)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "reserve_ouverte": true,
+ "verdict": "ratée",
+ "pourquoi": "échoue sur les années gardées de côté"
+}

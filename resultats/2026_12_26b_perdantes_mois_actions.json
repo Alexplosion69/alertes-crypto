@@ -1,0 +1,37 @@
+{
+ "nom": "Les 10 actions les plus faibles du mois",
+ "raison": "Sur un mois, les baisses des grosses entreprises viennent souvent de ventes pressées et se corrigent en partie.",
+ "univers": "actions",
+ "empreinte": "c391364ee68788c3",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6546,
+  "ordres": 4888,
+  "investi": 0.179,
+  "par_an": 0.034,
+  "chute": -0.138,
+  "cumul": 1.384,
+  "garder_cumul": 89.4256,
+  "garder_sharpe": 1.0,
+  "garder_par_an": 0.1894,
+  "garder_chute": -0.488,
+  "sharpe": 0.71,
+  "moities": [
+   0.0481,
+   0.0212
+  ],
+  "sans_10_meilleurs_jours": 0.0253,
+  "hasard_par_an": 0.0312,
+  "moyenne_par_an": 0.0347,
+  "p": 0.2054
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

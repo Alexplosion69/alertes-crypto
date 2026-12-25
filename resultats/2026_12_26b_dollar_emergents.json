@@ -1,0 +1,37 @@
+{
+ "nom": "Pays émergents quand le dollar baisse",
+ "raison": "Ces pays empruntent en dollars : un dollar faible allège leurs dettes et attire l'argent chez eux.",
+ "univers": "multi",
+ "empreinte": "b9607fa8b841c36d",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 126,
+  "investi": 0.031,
+  "par_an": 0.0012,
+  "chute": -0.03,
+  "cumul": 0.0325,
+  "garder_cumul": 6.1058,
+  "garder_sharpe": 0.62,
+  "garder_par_an": 0.0786,
+  "garder_chute": -0.425,
+  "sharpe": 0.13,
+  "moities": [
+   0.0,
+   0.0026
+  ],
+  "sans_10_meilleurs_jours": -0.0006,
+  "hasard_par_an": 0.0022,
+  "moyenne_par_an": 0.0013,
+  "p": 0.5627
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

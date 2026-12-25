@@ -1,0 +1,66 @@
+{
+ "nom": "Obligations en deuxième moitié de mois",
+ "raison": "Les gros fonds obligataires rallongent leurs placements en fin de mois, ce qui soutient les prix.",
+ "univers": "multi",
+ "empreinte": "ebd53981df257e32",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 1185,
+  "investi": 0.093,
+  "par_an": 0.0034,
+  "chute": -0.048,
+  "cumul": 0.0919,
+  "garder_cumul": 6.1058,
+  "garder_sharpe": 0.62,
+  "garder_par_an": 0.0786,
+  "garder_chute": -0.425,
+  "sharpe": 0.29,
+  "moities": [
+   0.0016,
+   0.0053
+  ],
+  "sans_10_meilleurs_jours": 0.0014,
+  "hasard_par_an": 0.0005,
+  "moyenne_par_an": 0.0035,
+  "p": 0.028
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 573,
+  "investi": 0.086,
+  "par_an": 0.0088,
+  "chute": -0.016,
+  "cumul": 0.0722,
+  "garder_cumul": 1.0058,
+  "garder_sharpe": 0.87,
+  "garder_par_an": 0.0914,
+  "garder_chute": -0.229,
+  "sharpe": 0.66,
+  "moities": [
+   0.0137,
+   0.004
+  ],
+  "sans_10_meilleurs_jours": 0.003,
+  "hasard_par_an": -0.0037,
+  "moyenne_par_an": 0.0088,
+  "p": 0.004
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0031)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve_ouverte": true,
+ "verdict": "ratée",
+ "pourquoi": "échoue sur les années gardées de côté"
+}

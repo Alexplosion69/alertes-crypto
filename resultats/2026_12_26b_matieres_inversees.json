@@ -1,0 +1,37 @@
+{
+ "nom": "Matières premières : les perdantes de l'année",
+ "raison": "Quand un prix chute longtemps, les producteurs ferment des sites, l'offre baisse et le prix finit par remonter.",
+ "univers": "multi",
+ "empreinte": "795680e88e73e21d",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 217,
+  "investi": 0.057,
+  "par_an": 0.0009,
+  "chute": -0.131,
+  "cumul": 0.0246,
+  "garder_cumul": 6.1058,
+  "garder_sharpe": 0.62,
+  "garder_par_an": 0.0786,
+  "garder_chute": -0.425,
+  "sharpe": 0.05,
+  "moities": [
+   0.0,
+   0.0024
+  ],
+  "sans_10_meilleurs_jours": -0.0038,
+  "hasard_par_an": -0.0004,
+  "moyenne_par_an": 0.0012,
+  "p": 0.2209
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

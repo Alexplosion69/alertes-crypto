@@ -1,0 +1,37 @@
+{
+ "nom": "L'or quand les actions baissent",
+ "raison": "En période de peur, l'argent cherche une valeur refuge.",
+ "univers": "multi",
+ "empreinte": "6b7e61c005fa3d33",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 143,
+  "investi": 0.018,
+  "par_an": 0.0013,
+  "chute": -0.024,
+  "cumul": 0.0333,
+  "garder_cumul": 6.1058,
+  "garder_sharpe": 0.62,
+  "garder_par_an": 0.0786,
+  "garder_chute": -0.425,
+  "sharpe": 0.18,
+  "moities": [
+   -0.0003,
+   0.0029
+  ],
+  "sans_10_meilleurs_jours": -0.0003,
+  "hasard_par_an": 0.0004,
+  "moyenne_par_an": 0.0013,
+  "p": 0.1524
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

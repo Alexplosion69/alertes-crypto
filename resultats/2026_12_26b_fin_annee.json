@@ -1,0 +1,37 @@
+{
+ "nom": "Du 20 décembre au 5 janvier",
+ "raison": "Le « rallye de Noël » : peu de vendeurs professionnels pendant les fêtes, optimisme et achats de début d'année.",
+ "univers": "indices_us",
+ "empreinte": "c6bb08bf00061aae",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 215,
+  "investi": 0.04,
+  "par_an": 0.0114,
+  "chute": -0.097,
+  "cumul": 0.342,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": 0.33,
+  "moities": [
+   0.0177,
+   0.0064
+  ],
+  "sans_10_meilleurs_jours": -0.0011,
+  "hasard_par_an": 0.003,
+  "moyenne_par_an": 0.012,
+  "p": 0.06
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

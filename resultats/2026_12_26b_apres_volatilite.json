@@ -1,0 +1,37 @@
+{
+ "nom": "Après un pic de panique",
+ "raison": "Quand l'agitation du marché double par rapport à sa normale, les investisseurs paient cher pour sortir : ceux qui achètent alors sont payés pour prendre le risque.",
+ "univers": "indices_us",
+ "empreinte": "e28334686167cc71",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 371,
+  "investi": 0.027,
+  "par_an": 0.0096,
+  "chute": -0.258,
+  "cumul": 0.2796,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": 0.19,
+  "moities": [
+   0.0219,
+   0.0009
+  ],
+  "sans_10_meilleurs_jours": -0.0089,
+  "hasard_par_an": 0.0012,
+  "moyenne_par_an": 0.0114,
+  "p": 0.006
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

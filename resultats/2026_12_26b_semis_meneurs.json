@@ -1,0 +1,37 @@
+{
+ "nom": "La tech quand les puces mènent",
+ "raison": "Les commandes de puces précèdent l'activité : si elles font mieux que le reste, la tech suit souvent.",
+ "univers": "secteurs",
+ "empreinte": "03d1e6df7a055f50",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 5037,
+  "ordres": 624,
+  "investi": 0.069,
+  "par_an": 0.0034,
+  "chute": -0.14,
+  "cumul": 0.0703,
+  "garder_cumul": 2.6719,
+  "garder_sharpe": 0.43,
+  "garder_par_an": 0.0672,
+  "garder_chute": -0.518,
+  "sharpe": 0.15,
+  "moities": [
+   -0.0055,
+   0.0129
+  ],
+  "sans_10_meilleurs_jours": -0.0014,
+  "hasard_par_an": 0.0021,
+  "moyenne_par_an": 0.0037,
+  "p": 0.3688
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

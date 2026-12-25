@@ -1,0 +1,37 @@
+{
+ "nom": "Secteurs défensifs quand le marché se dégrade",
+ "raison": "Quand la majorité des secteurs passe sous sa moyenne longue, l'argent va vers la santé, l'alimentation et l'électricité.",
+ "univers": "secteurs",
+ "empreinte": "29a0ce3f8c64b940",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 5037,
+  "ordres": 633,
+  "investi": 0.058,
+  "par_an": 0.0038,
+  "chute": -0.088,
+  "cumul": 0.0789,
+  "garder_cumul": 2.6719,
+  "garder_sharpe": 0.43,
+  "garder_par_an": 0.0672,
+  "garder_chute": -0.518,
+  "sharpe": 0.16,
+  "moities": [
+   -0.0012,
+   0.0095
+  ],
+  "sans_10_meilleurs_jours": -0.0024,
+  "hasard_par_an": 0.0026,
+  "moyenne_par_an": 0.0041,
+  "p": 0.3113
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

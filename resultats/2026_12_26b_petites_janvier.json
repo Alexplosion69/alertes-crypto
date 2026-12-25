@@ -1,0 +1,37 @@
+{
+ "nom": "Petites entreprises en janvier",
+ "raison": "En décembre, on vend ses perdantes pour les impôts, surtout des petites entreprises, et on rachète en janvier.",
+ "univers": "indices_us",
+ "empreinte": "9793f53466b34b9c",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 36,
+  "investi": 0.013,
+  "par_an": -0.0005,
+  "chute": -0.049,
+  "cumul": -0.0137,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": -0.05,
+  "moities": [
+   0.0011,
+   -0.0021
+  ],
+  "sans_10_meilleurs_jours": -0.003,
+  "hasard_par_an": 0.0007,
+  "moyenne_par_an": -0.0005,
+  "p": 0.7756
+ },
+ "criteres_recherche": {
+  "assez d'ordres": false,
+  "gagne après frais": false,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

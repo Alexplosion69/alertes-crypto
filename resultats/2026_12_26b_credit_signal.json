@@ -1,0 +1,37 @@
+{
+ "nom": "Actions quand le crédit va bien",
+ "raison": "Les prêteurs aux entreprises fragiles s'inquiètent souvent avant les actionnaires : on reste en actions tant que ce crédit monte.",
+ "univers": "multi",
+ "empreinte": "22a8c8fe1758ec76",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 432,
+  "investi": 0.117,
+  "par_an": 0.0069,
+  "chute": -0.082,
+  "cumul": 0.1952,
+  "garder_cumul": 6.1058,
+  "garder_sharpe": 0.62,
+  "garder_par_an": 0.0786,
+  "garder_chute": -0.425,
+  "sharpe": 0.33,
+  "moities": [
+   0.0,
+   0.0142
+  ],
+  "sans_10_meilleurs_jours": 0.0035,
+  "hasard_par_an": 0.0166,
+  "moyenne_par_an": 0.0071,
+  "p": 0.7051
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

@@ -1,0 +1,37 @@
+{
+ "nom": "Les 10 actions les plus calmes",
+ "raison": "Les actions qui bougent peu sont délaissées car jugées ennuyeuses, donc moins chères pour leur risque.",
+ "univers": "actions",
+ "empreinte": "69cea1ae88cc8419",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6546,
+  "ordres": 730,
+  "investi": 0.176,
+  "par_an": 0.0225,
+  "chute": -0.068,
+  "cumul": 0.7816,
+  "garder_cumul": 89.4256,
+  "garder_sharpe": 1.0,
+  "garder_par_an": 0.1894,
+  "garder_chute": -0.488,
+  "sharpe": 0.89,
+  "moities": [
+   0.0278,
+   0.0173
+  ],
+  "sans_10_meilleurs_jours": 0.0187,
+  "hasard_par_an": 0.023,
+  "moyenne_par_an": 0.0226,
+  "p": 0.5822
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

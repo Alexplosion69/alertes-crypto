@@ -30,3 +30,23 @@
 | 2026-12-25 | Tendance 12 mois, tous marchés | multi | ratée : échoue en recherche (réserve pas ouverte) | +7.2 %/an (hasard +5.3, p 0.0825) | fermée |  |
 | 2026-12-25 | Trois baisses de suite | indices_us | validée | +3.5 %/an (hasard -0.4, p 0.0005) | +4.1 %/an (hasard -0.2, p 0.002) |  |
 | 2026-12-25 | Le week-end des cryptos | crypto | ratée : échoue en recherche (réserve pas ouverte) | +7.9 %/an (hasard +3.3, p 0.2019) | fermée |  |
+| 2026-12-25 | Après un pic de panique | indices_us | ratée : échoue en recherche (réserve pas ouverte) | +1.1 %/an (hasard +0.1, p 0.006) | fermée |  |
+| 2026-12-25 | Les autres cryptos après un gros jour du Bitcoin | crypto | ratée : échoue sur les années gardées de côté | +33.1 %/an (hasard +5.5, p 0.0015) | +5.7 %/an (hasard -1.2, p 0.1074) |  |
+| 2026-12-25 | Cryptos quand le marché est calme | crypto | ratée : échoue en recherche (réserve pas ouverte) | +11.5 %/an (hasard +29.8, p 0.934) | fermée |  |
+| 2026-12-25 | Actions quand le crédit va bien | multi | ratée : échoue en recherche (réserve pas ouverte) | +0.7 %/an (hasard +1.7, p 0.7051) | fermée |  |
+| 2026-12-25 | Plus bas de 20 jours, sortie au plus haut de 5 jours | indices_us | ratée : échoue sur les années gardées de côté | +5.0 %/an (hasard +1.2, p 0.0005) | +3.5 %/an (hasard +2.3, p 0.3158) |  |
+| 2026-12-25 | Secteurs défensifs quand le marché se dégrade | secteurs | ratée : échoue en recherche (réserve pas ouverte) | +0.4 %/an (hasard +0.3, p 0.3113) | fermée |  |
+| 2026-12-25 | Pays émergents quand le dollar baisse | multi | ratée : échoue en recherche (réserve pas ouverte) | +0.1 %/an (hasard +0.2, p 0.5627) | fermée |  |
+| 2026-12-25 | Du 20 décembre au 5 janvier | indices_us | ratée : échoue en recherche (réserve pas ouverte) | +1.2 %/an (hasard +0.3, p 0.06) | fermée |  |
+| 2026-12-25 | Matières premières : les perdantes de l'année | multi | ratée : échoue en recherche (réserve pas ouverte) | +0.1 %/an (hasard -0.0, p 0.2209) | fermée |  |
+| 2026-12-25 | La semaine des options | indices_us | ratée : échoue en recherche (réserve pas ouverte) | +0.9 %/an (hasard +0.6, p 0.3943) | fermée |  |
+| 2026-12-25 | Obligations en deuxième moitié de mois | multi | ratée : échoue sur les années gardées de côté | +0.4 %/an (hasard +0.1, p 0.028) | +0.9 %/an (hasard -0.4, p 0.004) |  |
+| 2026-12-25 | L'or quand les actions baissent | multi | ratée : échoue en recherche (réserve pas ouverte) | +0.1 %/an (hasard +0.0, p 0.1524) | fermée |  |
+| 2026-12-25 | Les 10 actions les plus faibles du mois | actions | ratée : échoue en recherche (réserve pas ouverte) | +3.5 %/an (hasard +3.1, p 0.2054) | fermée |  |
+| 2026-12-25 | Petites entreprises en janvier | indices_us | ratée : échoue en recherche (réserve pas ouverte) | -0.1 %/an (hasard +0.1, p 0.7756) | fermée |  |
+| 2026-12-25 | Près du record de l'année | pays | ratée : échoue en recherche (réserve pas ouverte) | +0.6 %/an (hasard +1.0, p 0.5897) | fermée |  |
+| 2026-12-25 | Sortie de calme par le haut | actions | ratée : échoue en recherche (réserve pas ouverte) | +0.3 %/an (hasard +0.3, p 0.5222) | fermée |  |
+| 2026-12-25 | La tech quand les puces mènent | secteurs | ratée : échoue en recherche (réserve pas ouverte) | +0.4 %/an (hasard +0.2, p 0.3688) | fermée |  |
+| 2026-12-25 | Cryptos au-dessus de leur moyenne 100 jours | crypto | ratée : échoue sur les années gardées de côté | +53.5 %/an (hasard +25.9, p 0.0255) | +13.3 %/an (hasard +8.6, p 0.2699) |  |
+| 2026-12-25 | Du jeudi soir au vendredi soir | indices_us | ratée : échoue en recherche (réserve pas ouverte) | -5.3 %/an (hasard -3.3, p 0.949) | fermée |  |
+| 2026-12-25 | Les 10 actions les plus calmes | actions | ratée : échoue en recherche (réserve pas ouverte) | +2.3 %/an (hasard +2.3, p 0.5822) | fermée |  |
