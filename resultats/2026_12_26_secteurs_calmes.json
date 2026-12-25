@@ -1,0 +1,37 @@
+{
+ "nom": "Les 4 secteurs les plus calmes",
+ "raison": "Les actifs peu agités rapportent plus que prévu pour leur risque, car beaucoup d'investisseurs cherchent du frisson.",
+ "univers": "secteurs",
+ "empreinte": "e2b04420c2b57e97",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 5037,
+  "ordres": 170,
+  "investi": 0.306,
+  "par_an": 0.0227,
+  "chute": -0.142,
+  "cumul": 0.5662,
+  "garder_cumul": 2.6719,
+  "garder_sharpe": 0.43,
+  "garder_par_an": 0.0672,
+  "garder_chute": -0.518,
+  "sharpe": 0.49,
+  "moities": [
+   0.0101,
+   0.0371
+  ],
+  "sans_10_meilleurs_jours": 0.0142,
+  "hasard_par_an": 0.0248,
+  "moyenne_par_an": 0.0236,
+  "p": 0.6352
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

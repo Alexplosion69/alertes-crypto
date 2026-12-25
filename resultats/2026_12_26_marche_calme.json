@@ -1,0 +1,37 @@
+{
+ "nom": "Rester quand le marché est calme",
+ "raison": "La volatilité persiste, et les périodes agitées rapportent moins pour le risque pris.",
+ "univers": "indices_us",
+ "empreinte": "ac51040339b09869",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 1246,
+  "investi": 0.503,
+  "par_an": 0.0227,
+  "chute": -0.451,
+  "cumul": 0.7892,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": 0.29,
+  "moities": [
+   0.0061,
+   0.0475
+  ],
+  "sans_10_meilleurs_jours": 0.0146,
+  "hasard_par_an": 0.0446,
+  "moyenne_par_an": 0.0268,
+  "p": 0.9165
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

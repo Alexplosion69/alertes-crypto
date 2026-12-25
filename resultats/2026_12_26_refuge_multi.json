@@ -1,0 +1,37 @@
+{
+ "nom": "Actions ou obligations",
+ "raison": "Quand le S&P 500 passe sous sa moyenne longue, l'argent se réfugie souvent dans les obligations d'État.",
+ "univers": "multi",
+ "empreinte": "ed42ef1bfab6ce6f",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 289,
+  "investi": 0.115,
+  "par_an": 0.0348,
+  "chute": -0.23,
+  "cumul": 1.4263,
+  "garder_cumul": 6.1058,
+  "garder_sharpe": 0.62,
+  "garder_par_an": 0.0786,
+  "garder_chute": -0.425,
+  "sharpe": 0.46,
+  "moities": [
+   0.0689,
+   0.0061
+  ],
+  "sans_10_meilleurs_jours": 0.0227,
+  "hasard_par_an": 0.0354,
+  "moyenne_par_an": 0.0375,
+  "p": 0.3988
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

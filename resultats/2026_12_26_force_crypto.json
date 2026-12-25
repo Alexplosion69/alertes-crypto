@@ -1,0 +1,37 @@
+{
+ "nom": "Les 2 cryptos les plus fortes du mois",
+ "raison": "La hype attire la hype : les meneuses d'un mois gardent souvent l'attention.",
+ "univers": "crypto",
+ "empreinte": "7c90428da0692f04",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 3027,
+  "ordres": 284,
+  "investi": 0.156,
+  "par_an": 0.1152,
+  "chute": -0.422,
+  "cumul": 2.7053,
+  "garder_cumul": 660.4393,
+  "garder_sharpe": 1.1,
+  "garder_par_an": 0.7171,
+  "garder_chute": -0.884,
+  "sharpe": 0.73,
+  "moities": [
+   0.0228,
+   0.2232
+  ],
+  "sans_10_meilleurs_jours": 0.0542,
+  "hasard_par_an": 0.0708,
+  "moyenne_par_an": 0.123,
+  "p": 0.1479
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

@@ -1,0 +1,66 @@
+{
+ "nom": "Les 3 secteurs les plus faibles de la semaine",
+ "raison": "À très court terme, les ventes exagérées d'un secteur se corrigent.",
+ "univers": "secteurs",
+ "empreinte": "48e8731327aaa0ae",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 5037,
+  "ordres": 4479,
+  "investi": 0.236,
+  "par_an": 0.0228,
+  "chute": -0.169,
+  "cumul": 0.5683,
+  "garder_cumul": 2.6719,
+  "garder_sharpe": 0.43,
+  "garder_par_an": 0.0672,
+  "garder_chute": -0.518,
+  "sharpe": 0.39,
+  "moities": [
+   0.0167,
+   0.0322
+  ],
+  "sans_10_meilleurs_jours": 0.0116,
+  "hasard_par_an": 0.0051,
+  "moyenne_par_an": 0.0244,
+  "p": 0.0005
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 1819,
+  "investi": 0.214,
+  "par_an": 0.0233,
+  "chute": -0.116,
+  "cumul": 0.2014,
+  "garder_cumul": 2.2565,
+  "garder_sharpe": 0.84,
+  "garder_par_an": 0.1599,
+  "garder_chute": -0.371,
+  "sharpe": 0.44,
+  "moities": [
+   0.0058,
+   0.0435
+  ],
+  "sans_10_meilleurs_jours": 0.0005,
+  "hasard_par_an": 0.0244,
+  "moyenne_par_an": 0.0246,
+  "p": 0.4943
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0042)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve_ouverte": true,
+ "verdict": "ratée",
+ "pourquoi": "échoue sur les années gardées de côté"
+}

@@ -1,0 +1,69 @@
+{
+ "nom": "Clôture près du plus bas (grosses actions)",
+ "raison": "Même mécanisme que sur les indices, mais une action peut baisser pour de vraies raisons.",
+ "univers": "actions",
+ "empreinte": "52432eb224606f3d",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6546,
+  "ordres": 81161,
+  "investi": 0.468,
+  "par_an": 0.1332,
+  "chute": -0.182,
+  "cumul": 24.7584,
+  "garder_cumul": 89.4256,
+  "garder_sharpe": 1.0,
+  "garder_par_an": 0.1894,
+  "garder_chute": -0.488,
+  "sharpe": 1.12,
+  "moities": [
+   0.1745,
+   0.0897
+  ],
+  "sans_10_meilleurs_jours": 0.1059,
+  "hasard_par_an": 0.0304,
+  "moyenne_par_an": 0.1321,
+  "p": 0.0005
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 27540,
+  "investi": 0.469,
+  "par_an": 0.1118,
+  "chute": -0.13,
+  "cumul": 1.3241,
+  "garder_cumul": 3.3025,
+  "garder_sharpe": 1.06,
+  "garder_par_an": 0.2012,
+  "garder_chute": -0.327,
+  "sharpe": 1.0,
+  "moities": [
+   0.1657,
+   0.0586
+  ],
+  "sans_10_meilleurs_jours": 0.0526,
+  "hasard_par_an": 0.0372,
+  "moyenne_par_an": 0.1121,
+  "p": 0.0005
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0042)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve_ouverte": true,
+ "verdict": "validée",
+ "validee_le": "2026-12-25",
+ "suivi": {
+  "jours": 0
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "nom": "Grosse hausse d'une action, 20 jours",
+ "raison": "Après une très bonne annonce, le marché met des semaines à digérer la nouvelle (dérive après résultats).",
+ "univers": "actions",
+ "empreinte": "120c5f8f39163ca9",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6546,
+  "ordres": 3527,
+  "investi": 0.147,
+  "par_an": 0.0457,
+  "chute": -0.313,
+  "cumul": 2.1938,
+  "garder_cumul": 89.4256,
+  "garder_sharpe": 1.0,
+  "garder_par_an": 0.1894,
+  "garder_chute": -0.488,
+  "sharpe": 0.52,
+  "moities": [
+   0.0761,
+   0.0223
+  ],
+  "sans_10_meilleurs_jours": 0.0249,
+  "hasard_par_an": 0.0296,
+  "moyenne_par_an": 0.0492,
+  "p": 0.027
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 1160,
+  "investi": 0.122,
+  "par_an": 0.0398,
+  "chute": -0.188,
+  "cumul": 0.3646,
+  "garder_cumul": 3.3025,
+  "garder_sharpe": 1.06,
+  "garder_par_an": 0.2012,
+  "garder_chute": -0.327,
+  "sharpe": 0.46,
+  "moities": [
+   0.0473,
+   0.0397
+  ],
+  "sans_10_meilleurs_jours": -0.0168,
+  "hasard_par_an": 0.0303,
+  "moyenne_par_an": 0.0435,
+  "p": 0.067
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0042)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "reserve_ouverte": true,
+ "verdict": "ratée",
+ "pourquoi": "échoue sur les années gardées de côté"
+}

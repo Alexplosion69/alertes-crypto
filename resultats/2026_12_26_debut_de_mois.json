@@ -1,0 +1,37 @@
+{
+ "nom": "Début de mois",
+ "raison": "Les versements d'épargne et de retraite arrivent en début de mois et poussent les achats (version sans connaître la fin du mois à l'avance : les 3 premières séances).",
+ "univers": "indices_us",
+ "empreinte": "6c187fe8ae6443ca",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 2610,
+  "investi": 0.095,
+  "par_an": -0.0029,
+  "chute": -0.358,
+  "cumul": -0.0719,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": -0.02,
+  "moities": [
+   0.0067,
+   -0.009
+  ],
+  "sans_10_meilleurs_jours": -0.0157,
+  "hasard_par_an": -0.0026,
+  "moyenne_par_an": -0.0012,
+  "p": 0.4413
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": false,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

@@ -1,0 +1,37 @@
+{
+ "nom": "Cassure du plus haut de 55 jours",
+ "raison": "Règle des « tortues » : entrer quand un marché sort de sa zone, sortir au plus bas de 20 jours.",
+ "univers": "multi",
+ "empreinte": "aa43d139e9dbd49b",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 829,
+  "investi": 0.392,
+  "par_an": 0.0185,
+  "chute": -0.345,
+  "cumul": 0.6068,
+  "garder_cumul": 6.1058,
+  "garder_sharpe": 0.62,
+  "garder_par_an": 0.0786,
+  "garder_chute": -0.425,
+  "sharpe": 0.29,
+  "moities": [
+   0.028,
+   0.0138
+  ],
+  "sans_10_meilleurs_jours": 0.0096,
+  "hasard_par_an": 0.0288,
+  "moyenne_par_an": 0.0209,
+  "p": 0.7626
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

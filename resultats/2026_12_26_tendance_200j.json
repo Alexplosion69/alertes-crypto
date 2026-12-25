@@ -1,0 +1,37 @@
+{
+ "nom": "Au-dessus de la moyenne 200 jours",
+ "raison": "Les grands marchés baissiers durent des mois : sortir sous la moyenne longue évite le pire.",
+ "univers": "indices_us",
+ "empreinte": "e14a016dce5f0e48",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 878,
+  "investi": 0.716,
+  "par_an": 0.0567,
+  "chute": -0.411,
+  "cumul": 3.177,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": 0.53,
+  "moities": [
+   0.0559,
+   0.0681
+  ],
+  "sans_10_meilleurs_jours": 0.0468,
+  "hasard_par_an": 0.0695,
+  "moyenne_par_an": 0.062,
+  "p": 0.6987
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

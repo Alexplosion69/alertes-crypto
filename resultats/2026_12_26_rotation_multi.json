@@ -1,0 +1,37 @@
+{
+ "nom": "Les 3 marchés les plus forts, s'ils montent",
+ "raison": "Combine choix du plus fort et sortie quand tout baisse (double momentum).",
+ "univers": "multi",
+ "empreinte": "a8cc9e904dc52752",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 317,
+  "investi": 0.237,
+  "par_an": 0.0202,
+  "chute": -0.079,
+  "cumul": 0.6791,
+  "garder_cumul": 6.1058,
+  "garder_sharpe": 0.62,
+  "garder_par_an": 0.0786,
+  "garder_chute": -0.425,
+  "sharpe": 0.62,
+  "moities": [
+   0.0187,
+   0.0224
+  ],
+  "sans_10_meilleurs_jours": 0.0162,
+  "hasard_par_an": 0.0158,
+  "moyenne_par_an": 0.0206,
+  "p": 0.2994
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

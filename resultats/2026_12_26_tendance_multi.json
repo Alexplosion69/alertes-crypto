@@ -1,0 +1,37 @@
+{
+ "nom": "Tendance 12 mois, tous marchés",
+ "raison": "Effet le plus documenté : ce qui monte depuis un an continue souvent, sur actions, obligations et matières premières.",
+ "univers": "multi",
+ "empreinte": "c4f308a6299535db",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 246,
+  "investi": 0.634,
+  "par_an": 0.069,
+  "chute": -0.19,
+  "cumul": 4.6354,
+  "garder_cumul": 6.1058,
+  "garder_sharpe": 0.62,
+  "garder_par_an": 0.0786,
+  "garder_chute": -0.425,
+  "sharpe": 0.7,
+  "moities": [
+   0.1144,
+   0.03
+  ],
+  "sans_10_meilleurs_jours": 0.0541,
+  "hasard_par_an": 0.0528,
+  "moyenne_par_an": 0.0721,
+  "p": 0.0825
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

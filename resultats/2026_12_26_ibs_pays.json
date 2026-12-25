@@ -1,0 +1,69 @@
+{
+ "nom": "Clôture près du plus bas (ETF pays)",
+ "raison": "Ces ETF cotent à New York quand leur Bourse est souvent fermée : les excès de fin de séance s'y corrigent peut-être plus.",
+ "univers": "pays",
+ "empreinte": "ee43e3c5fd4db3de",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 5736,
+  "ordres": 20184,
+  "investi": 0.416,
+  "par_an": 0.1295,
+  "chute": -0.271,
+  "cumul": 14.9832,
+  "garder_cumul": 4.2436,
+  "garder_sharpe": 0.44,
+  "garder_par_an": 0.0755,
+  "garder_chute": -0.608,
+  "sharpe": 1.0,
+  "moities": [
+   0.1992,
+   0.0613
+  ],
+  "sans_10_meilleurs_jours": 0.0943,
+  "hasard_par_an": -0.0199,
+  "moyenne_par_an": 0.1303,
+  "p": 0.0005
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 7702,
+  "investi": 0.417,
+  "par_an": 0.0591,
+  "chute": -0.142,
+  "cumul": 0.5793,
+  "garder_cumul": 1.3827,
+  "garder_sharpe": 0.66,
+  "garder_par_an": 0.1152,
+  "garder_chute": -0.377,
+  "sharpe": 0.55,
+  "moities": [
+   0.1065,
+   0.0218
+  ],
+  "sans_10_meilleurs_jours": 0.0027,
+  "hasard_par_an": -0.0061,
+  "moyenne_par_an": 0.0641,
+  "p": 0.0005
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0042)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve_ouverte": true,
+ "verdict": "validée",
+ "validee_le": "2026-12-25",
+ "suivi": {
+  "jours": 0
+ }
+}

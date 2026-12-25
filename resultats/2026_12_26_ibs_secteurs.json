@@ -1,0 +1,69 @@
+{
+ "nom": "Clôture près du plus bas (secteurs)",
+ "raison": "Même mécanisme que sur les indices US : ventes forcées de fin de séance, corrigées ensuite.",
+ "univers": "secteurs",
+ "empreinte": "5094b3d9cf61757a",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 5037,
+  "ordres": 15470,
+  "investi": 0.434,
+  "par_an": 0.0504,
+  "chute": -0.279,
+  "cumul": 1.6708,
+  "garder_cumul": 2.6719,
+  "garder_sharpe": 0.43,
+  "garder_par_an": 0.0672,
+  "garder_chute": -0.518,
+  "sharpe": 0.46,
+  "moities": [
+   0.0433,
+   0.0705
+  ],
+  "sans_10_meilleurs_jours": 0.0265,
+  "hasard_par_an": -0.0112,
+  "moyenne_par_an": 0.0569,
+  "p": 0.0005
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 6732,
+  "investi": 0.436,
+  "par_an": 0.1308,
+  "chute": -0.137,
+  "cumul": 1.6607,
+  "garder_cumul": 2.2565,
+  "garder_sharpe": 0.84,
+  "garder_par_an": 0.1599,
+  "garder_chute": -0.371,
+  "sharpe": 1.1,
+  "moities": [
+   0.2,
+   0.0598
+  ],
+  "sans_10_meilleurs_jours": 0.0684,
+  "hasard_par_an": 0.0252,
+  "moyenne_par_an": 0.1299,
+  "p": 0.0005
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0042)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve_ouverte": true,
+ "verdict": "validée",
+ "validee_le": "2026-12-25",
+ "suivi": {
+  "jours": 0
+ }
+}

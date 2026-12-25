@@ -1,0 +1,69 @@
+{
+ "nom": "Trois baisses de suite",
+ "raison": "Après trois séances rouges, les vendeurs pressés ont souvent fini de vendre.",
+ "univers": "indices_us",
+ "empreinte": "09c83e2a09702eee",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 2886,
+  "investi": 0.089,
+  "par_an": 0.0336,
+  "chute": -0.161,
+  "cumul": 1.355,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": 0.51,
+  "moities": [
+   0.0427,
+   0.0283
+  ],
+  "sans_10_meilleurs_jours": 0.014,
+  "hasard_par_an": -0.0044,
+  "moyenne_par_an": 0.0355,
+  "p": 0.0005
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 1034,
+  "investi": 0.089,
+  "par_an": 0.04,
+  "chute": -0.093,
+  "cumul": 0.3662,
+  "garder_cumul": 1.9633,
+  "garder_sharpe": 0.76,
+  "garder_par_an": 0.1462,
+  "garder_chute": -0.363,
+  "sharpe": 0.71,
+  "moities": [
+   0.0333,
+   0.0484
+  ],
+  "sans_10_meilleurs_jours": 0.0055,
+  "hasard_par_an": -0.0018,
+  "moyenne_par_an": 0.0408,
+  "p": 0.002
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0042)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve_ouverte": true,
+ "verdict": "validée",
+ "validee_le": "2026-12-25",
+ "suivi": {
+  "jours": 0
+ }
+}

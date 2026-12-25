@@ -1,0 +1,37 @@
+{
+ "nom": "Les 3 secteurs les plus forts",
+ "raison": "L'argent met des mois à passer d'un secteur à l'autre : les meneurs continuent souvent.",
+ "univers": "secteurs",
+ "empreinte": "b084f561b9359d0d",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 5037,
+  "ordres": 467,
+  "investi": 0.23,
+  "par_an": 0.016,
+  "chute": -0.129,
+  "cumul": 0.3736,
+  "garder_cumul": 2.6719,
+  "garder_sharpe": 0.43,
+  "garder_par_an": 0.0672,
+  "garder_chute": -0.518,
+  "sharpe": 0.35,
+  "moities": [
+   0.01,
+   0.0241
+  ],
+  "sans_10_meilleurs_jours": 0.0089,
+  "hasard_par_an": 0.0166,
+  "moyenne_par_an": 0.0171,
+  "p": 0.3803
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

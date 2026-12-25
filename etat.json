@@ -1,14 +1,43 @@
 {
  "maj": "2026-12-25",
- "testees": 1,
- "validees": 1,
- "cette_semaine": 1,
+ "testees": 26,
+ "validees": 5,
+ "cette_semaine": 26,
  "suivis": [
   {
    "nom": "Clôture près du plus bas (indices US)",
    "depuis": "2026-12-25",
    "jours": 0,
-   "gain": 0
+   "gain": 0,
+   "garder": 0
+  },
+  {
+   "nom": "Clôture près du plus bas (grosses actions)",
+   "depuis": "2026-12-25",
+   "jours": 0,
+   "gain": 0,
+   "garder": 0
+  },
+  {
+   "nom": "Clôture près du plus bas (ETF pays)",
+   "depuis": "2026-12-25",
+   "jours": 0,
+   "gain": 0,
+   "garder": 0
+  },
+  {
+   "nom": "Clôture près du plus bas (secteurs)",
+   "depuis": "2026-12-25",
+   "jours": 0,
+   "gain": 0,
+   "garder": 0
+  },
+  {
+   "nom": "Trois baisses de suite",
+   "depuis": "2026-12-25",
+   "jours": 0,
+   "gain": 0,
+   "garder": 0
   }
  ]
 }

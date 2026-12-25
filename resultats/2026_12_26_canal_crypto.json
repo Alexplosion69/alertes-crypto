@@ -1,0 +1,66 @@
+{
+ "nom": "Canal 20/10 sur les cryptos",
+ "raison": "Les cryptos font de longues tendances ; c'est la règle déjà en simulation dans le bot.",
+ "univers": "crypto",
+ "empreinte": "97a08c2c2d2b6957",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 3027,
+  "ordres": 422,
+  "investi": 0.387,
+  "par_an": 0.6968,
+  "chute": -0.5,
+  "cumul": 572.3819,
+  "garder_cumul": 660.4393,
+  "garder_sharpe": 1.1,
+  "garder_par_an": 0.7171,
+  "garder_chute": -0.884,
+  "sharpe": 1.45,
+  "moities": [
+   0.6659,
+   0.572
+  ],
+  "sans_10_meilleurs_jours": 0.461,
+  "hasard_par_an": 0.2269,
+  "moyenne_par_an": 0.6189,
+  "p": 0.003
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 1453,
+  "ordres": 348,
+  "investi": 0.383,
+  "par_an": 0.0906,
+  "chute": -0.431,
+  "cumul": 0.6492,
+  "garder_cumul": 1.0469,
+  "garder_sharpe": 0.5,
+  "garder_par_an": 0.1323,
+  "garder_chute": -0.744,
+  "sharpe": 0.47,
+  "moities": [
+   0.3256,
+   -0.0883
+  ],
+  "sans_10_meilleurs_jours": -0.0066,
+  "hasard_par_an": 0.0638,
+  "moyenne_par_an": 0.1185,
+  "p": 0.2734
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0042)": false,
+  "gagne sur les deux moitiés": false,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "reserve_ouverte": true,
+ "verdict": "ratée",
+ "pourquoi": "échoue sur les années gardées de côté"
+}

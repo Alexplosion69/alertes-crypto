@@ -1,0 +1,37 @@
+{
+ "nom": "Les 4 pays les plus forts",
+ "raison": "Les tendances entre pays durent des mois (croissance, monnaie, flux d'argent).",
+ "univers": "pays",
+ "empreinte": "f688c67307e49aff",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 5736,
+  "ordres": 468,
+  "investi": 0.266,
+  "par_an": 0.0286,
+  "chute": -0.232,
+  "cumul": 0.9004,
+  "garder_cumul": 4.2436,
+  "garder_sharpe": 0.44,
+  "garder_par_an": 0.0755,
+  "garder_chute": -0.608,
+  "sharpe": 0.45,
+  "moities": [
+   0.0551,
+   0.0058
+  ],
+  "sans_10_meilleurs_jours": 0.0192,
+  "hasard_par_an": 0.024,
+  "moyenne_par_an": 0.0305,
+  "p": 0.064
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

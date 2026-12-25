@@ -1,0 +1,66 @@
+{
+ "nom": "Repli court dans une tendance (RSI 2)",
+ "raison": "Dans une tendance de fond haussière, une baisse violente de quelques jours vient souvent de vendeurs pressés et se corrige vite. Règle publiée par Connors.",
+ "univers": "indices_us",
+ "empreinte": "529a12b6ef3d40a3",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6527,
+  "ordres": 1666,
+  "investi": 0.11,
+  "par_an": 0.0322,
+  "chute": -0.156,
+  "cumul": 1.2696,
+  "garder_cumul": 11.2255,
+  "garder_sharpe": 0.59,
+  "garder_par_an": 0.1015,
+  "garder_chute": -0.541,
+  "sharpe": 0.56,
+  "moities": [
+   0.0465,
+   0.0203
+  ],
+  "sans_10_meilleurs_jours": 0.0175,
+  "hasard_par_an": 0.0033,
+  "moyenne_par_an": 0.0334,
+  "p": 0.0005
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 662,
+  "investi": 0.117,
+  "par_an": 0.0291,
+  "chute": -0.095,
+  "cumul": 0.2565,
+  "garder_cumul": 1.9633,
+  "garder_sharpe": 0.76,
+  "garder_par_an": 0.1462,
+  "garder_chute": -0.363,
+  "sharpe": 0.54,
+  "moities": [
+   0.0184,
+   0.0422
+  ],
+  "sans_10_meilleurs_jours": 0.0036,
+  "hasard_par_an": 0.0082,
+  "moyenne_par_an": 0.0303,
+  "p": 0.1154
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0042)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve_ouverte": true,
+ "verdict": "ratée",
+ "pourquoi": "échoue sur les années gardées de côté"
+}

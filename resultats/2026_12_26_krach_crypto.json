@@ -1,0 +1,37 @@
+{
+ "nom": "Rebond après −10 % en un jour (crypto)",
+ "raison": "Les liquidations forcées des positions à levier font tomber les prix trop bas.",
+ "univers": "crypto",
+ "empreinte": "25049e5d657e8ac8",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 3027,
+  "ordres": 745,
+  "investi": 0.08,
+  "par_an": 0.0893,
+  "chute": -0.461,
+  "cumul": 1.7936,
+  "garder_cumul": 660.4393,
+  "garder_sharpe": 1.1,
+  "garder_par_an": 0.7171,
+  "garder_chute": -0.884,
+  "sharpe": 0.46,
+  "moities": [
+   0.0841,
+   0.1562
+  ],
+  "sans_10_meilleurs_jours": -0.0059,
+  "hasard_par_an": 0.024,
+  "moyenne_par_an": 0.1202,
+  "p": 0.0275
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "verdict": "ratée",
+ "pourquoi": "échoue en recherche (réserve pas ouverte)"
+}

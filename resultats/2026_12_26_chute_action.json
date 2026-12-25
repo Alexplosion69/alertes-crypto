@@ -1,0 +1,66 @@
+{
+ "nom": "Rebond après −7 % en un jour (grosses actions)",
+ "raison": "Les fonds vendent dans l'urgence une grosse action qui déçoit, parfois trop.",
+ "univers": "actions",
+ "empreinte": "f9507fb66dcde5c4",
+ "teste_le": "2026-12-25",
+ "recherche": {
+  "jours": 6546,
+  "ordres": 3357,
+  "investi": 0.028,
+  "par_an": 0.0207,
+  "chute": -0.135,
+  "cumul": 0.702,
+  "garder_cumul": 89.4256,
+  "garder_sharpe": 1.0,
+  "garder_par_an": 0.1894,
+  "garder_chute": -0.488,
+  "sharpe": 0.43,
+  "moities": [
+   0.0258,
+   0.0177
+  ],
+  "sans_10_meilleurs_jours": 0.004,
+  "hasard_par_an": 0.0041,
+  "moyenne_par_an": 0.0218,
+  "p": 0.0005
+ },
+ "criteres_recherche": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0500)": true,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": true
+ },
+ "reserve": {
+  "jours": 2006,
+  "ordres": 1072,
+  "investi": 0.026,
+  "par_an": 0.0062,
+  "chute": -0.152,
+  "cumul": 0.0504,
+  "garder_cumul": 3.3025,
+  "garder_sharpe": 1.06,
+  "garder_par_an": 0.2012,
+  "garder_chute": -0.327,
+  "sharpe": 0.12,
+  "moities": [
+   0.0077,
+   0.0106
+  ],
+  "sans_10_meilleurs_jours": -0.0398,
+  "hasard_par_an": 0.005,
+  "moyenne_par_an": 0.0092,
+  "p": 0.2169
+ },
+ "criteres_reserve": {
+  "assez d'ordres": true,
+  "gagne après frais": true,
+  "bat le hasard (p < 0.0042)": false,
+  "gagne sur les deux moitiés": true,
+  "gagne sans ses 10 meilleurs jours": false
+ },
+ "reserve_ouverte": true,
+ "verdict": "ratée",
+ "pourquoi": "échoue sur les années gardées de côté"
+}
