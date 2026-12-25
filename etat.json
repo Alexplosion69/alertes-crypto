@@ -9,35 +9,41 @@
    "depuis": "2026-12-25",
    "jours": 0,
    "gain": 0,
-   "garder": 0
+   "garder": 0,
+   "solide": true
   },
   {
    "nom": "Clôture près du plus bas (grosses actions)",
    "depuis": "2026-12-25",
    "jours": 0,
    "gain": 0,
-   "garder": 0
+   "garder": 0,
+   "solide": true
   },
   {
    "nom": "Clôture près du plus bas (ETF pays)",
    "depuis": "2026-12-25",
    "jours": 0,
    "gain": 0,
-   "garder": 0
+   "garder": 0,
+   "solide": false
   },
   {
    "nom": "Clôture près du plus bas (secteurs)",
    "depuis": "2026-12-25",
    "jours": 0,
    "gain": 0,
-   "garder": 0
+   "garder": 0,
+   "solide": true
   },
   {
    "nom": "Trois baisses de suite",
    "depuis": "2026-12-25",
    "jours": 0,
    "gain": 0,
-   "garder": 0
+   "garder": 0,
+   "solide": false
   }
- ]
+ ],
+ "solides": 3
 }
