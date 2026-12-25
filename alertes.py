@@ -34,6 +34,7 @@ import faux_ordres
 import faux_ordres_rh
 import tendance_sim
 import fin_de_mois_sim
+import orb_sim
 import baleines
 import devs
 import evenements
@@ -666,6 +667,10 @@ def cycle(st, sent_this_hour, sv, pf):
         tendance_sim.tick(st, telegram)
     except Exception as e:
         print(f"[warn] tendance simulée : {type(e).__name__} {str(e)[:120]}")
+    try:                                   # 25/12 : range d'ouverture sur les indices US, en simulation
+        orb_sim.tick(st)
+    except Exception as e:
+        print(f"[warn] range d'ouverture : {type(e).__name__} {str(e)[:120]}")
     try:                                   # 17/11 : effet « fin de mois » sur SPY et QQQ, en simulation
         fin_de_mois_sim.tick(st, telegram)
     except Exception as e:
@@ -1277,7 +1282,9 @@ def bilan_quotidien(st, sv, pf, forcer=False):
         lignes += tendance_sim.bilan(st) or ["pas encore de données"]
         lignes += ["", "<b>② Fin de mois sur la Bourse (SPY, QQQ)</b>"]
         lignes += fin_de_mois_sim.bilan(st) or ["pas encore de données"]
-        lignes += ["", "<b>③ Grands événements</b> (fiche 14 jours avant, tout vendu la veille)"]
+        lignes += ["", "<b>③ Range d'ouverture sur les indices US</b>"]
+        lignes += orb_sim.bilan(st)
+        lignes += ["", "<b>④ Grands événements</b> (fiche 14 jours avant, tout vendu la veille)"]
         try:
             lignes += evenements.resume_hebdo()
         except Exception as e:
@@ -1287,7 +1294,7 @@ def bilan_quotidien(st, sv, pf, forcer=False):
             lignes += bilan_test_momentum(st, strat)
         pf_pos = positions.charger()
         j = positions.journal_txt(pf_pos, jours=7)
-        lignes += ["", "<b>④ Tes trades</b>", (j or "📒 Aucun trade fermé cette semaine")
+        lignes += ["", "<b>⑤ Tes trades</b>", (j or "📒 Aucun trade fermé cette semaine")
                    + f" · {len(pf_pos['positions'])} position(s) ouverte(s)"]
         lignes.append("\n<i>Les pistes memecoins automatiques sont arrêtées depuis le 11/12 (critères ratés) ; "
                       "leurs derniers chiffres restent dans /bilan.</i>")
@@ -1357,6 +1364,7 @@ def bilan_quotidien(st, sv, pf, forcer=False):
     lignes += ["", "<b>④ Les essais pour plus tard</b> (rien d'engagé)"]
     lignes += tendance_sim.bilan(st)
     lignes += fin_de_mois_sim.bilan(st)
+    lignes += orb_sim.bilan(st)
     lignes += faux_ordres.bilan(st)
     lignes += faux_ordres_rh.bilan(st)
     lignes += meteora_sim.bilan(st)
