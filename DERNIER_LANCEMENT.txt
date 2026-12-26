@@ -1,7 +1,3 @@
-/home/bot/runner/_work/alertes-crypto/alertes-crypto/idees/2026_12_26b_record_historique.py:15: RuntimeWarning: All-NaN slice encountered
-  P[t] = d.C[t] > 0.97 * np.nanmax(d.H[t - 251:t + 1], axis=0)
-/home/bot/runner/_work/alertes-crypto/alertes-crypto/idees/2026_12_26b_semis_meneurs.py:14: RuntimeWarning: Mean of empty slice
-  moy = np.nanmean(v, axis=1)
 # Journal du labo
 
 Écrit par moteur.py, ne pas modifier à la main. Aucun argent réel.
