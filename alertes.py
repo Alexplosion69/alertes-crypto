@@ -36,6 +36,7 @@ import tendance_sim
 import fin_de_mois_sim
 import orb_sim
 import ibs_sim
+import janvier_sim
 import baleines
 import devs
 import evenements
@@ -676,6 +677,10 @@ def cycle(st, sent_this_hour, sv, pf):
         ibs_sim.tick(st)
     except Exception as e:
         print(f"[warn] clôture près du plus bas : {type(e).__name__} {str(e)[:120]}")
+    try:                                   # 30/12 : meilleure action de l'an dernier contre S&P 500, en simulation
+        janvier_sim.tick(st)
+    except Exception as e:
+        print(f"[warn] meilleure action de l'an dernier : {type(e).__name__} {str(e)[:120]}")
     try:                                   # 17/11 : effet « fin de mois » sur SPY et QQQ, en simulation
         fin_de_mois_sim.tick(st, telegram)
     except Exception as e:
@@ -1291,7 +1296,9 @@ def bilan_quotidien(st, sv, pf, forcer=False):
         lignes += orb_sim.bilan(st)
         lignes += ["", "<b>④ Clôture près du plus bas</b>"]
         lignes += ibs_sim.bilan(st)
-        lignes += ["", "<b>⑤ Grands événements</b> (fiche 14 jours avant, tout vendu la veille)"]
+        lignes += ["", "<b>⑤ La meilleure action de l'an dernier</b>"]
+        lignes += janvier_sim.bilan(st)
+        lignes += ["", "<b>⑥ Grands événements</b> (fiche 14 jours avant, tout vendu la veille)"]
         try:
             lignes += evenements.resume_hebdo()
         except Exception as e:
@@ -1301,7 +1308,7 @@ def bilan_quotidien(st, sv, pf, forcer=False):
             lignes += bilan_test_momentum(st, strat)
         pf_pos = positions.charger()
         j = positions.journal_txt(pf_pos, jours=7)
-        lignes += ["", "<b>⑥ Tes trades</b>", (j or "📒 Aucun trade fermé cette semaine")
+        lignes += ["", "<b>⑦ Tes trades</b>", (j or "📒 Aucun trade fermé cette semaine")
                    + f" · {len(pf_pos['positions'])} position(s) ouverte(s)"]
         try:
             lignes += ["", ibs_sim.ligne_labo()]
@@ -1377,6 +1384,7 @@ def bilan_quotidien(st, sv, pf, forcer=False):
     lignes += fin_de_mois_sim.bilan(st)
     lignes += orb_sim.bilan(st)
     lignes += ibs_sim.bilan(st)
+    lignes += janvier_sim.bilan(st)
     lignes += faux_ordres.bilan(st)
     lignes += faux_ordres_rh.bilan(st)
     lignes += meteora_sim.bilan(st)
