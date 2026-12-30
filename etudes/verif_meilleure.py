@@ -2,9 +2,12 @@
 import time
 from datetime import datetime, timezone
 import requests
-for s in ("CTRA", "ISRG", "NFLX", "PHM", "SNDK", "WDC", "SPY"):
+for s in ("CTRA", "COG", "ISRG", "NFLX", "PHM", "SNDK", "WDC", "SPY"):
     x = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}", timeout=30, headers={"User-Agent": "Mozilla/5.0"},
                      params={"period1": 1259625600, "period2": int(time.time()), "interval": "1d"}).json()["chart"]["result"][0]
+    if "timestamp" not in x:
+        print(s, "début : pas de prix")
+        continue
     f, tout = {}, []
     for i, c in zip(x["timestamp"], x["indicators"]["adjclose"][0]["adjclose"]):
         if c:
